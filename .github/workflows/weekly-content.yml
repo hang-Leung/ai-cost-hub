@@ -1,0 +1,33 @@
+name: Weekly Bilingual Content Generator
+
+on:
+  schedule:
+    # Every Monday at 02:00 UTC (10:00 HKT)
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate weekly bilingual Shorts & Threads batch
+        run: python3 scripts/generate_social_batch.py
+
+      - name: Commit new content batch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add content-queue/
+          git diff --staged --quiet || git commit -m "chore: weekly bilingual content batch"
+          git push

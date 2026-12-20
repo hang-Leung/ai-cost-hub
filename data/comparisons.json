@@ -1,0 +1,418 @@
+[
+  {
+    "pair": "openai-vs-gemini",
+    "toolA": "openai",
+    "toolB": "gemini",
+    "verdict": {
+      "en": "Choose Gemini Flash for 90% lower API costs and huge 1M-token context; choose OpenAI when you need maximum third-party plugin compatibility.",
+      "zh": "想慳高達 90% API 費同處理超長文件揀 Gemini Flash；需要最廣泛第三方插件相容性揀 OpenAI。"
+    },
+    "keyDiffs": {
+      "en": ["Gemini Flash is ~10x cheaper per million tokens than GPT-4o", "Gemini offers a generous free API tier for MVP testing", "OpenAI has the widest legacy SaaS connector ecosystem"],
+      "zh": ["Gemini Flash 每百萬 Tokens 價格比 GPT-4o 平約 10 倍", "Gemini 提供免費 API 額度，零成本測試極方便", "OpenAI 舊有第三方工具接駁最普遍"]
+    }
+  },
+  {
+    "pair": "claude-vs-gemini",
+    "toolA": "claude",
+    "toolB": "gemini",
+    "verdict": {
+      "en": "Use Claude for high-stakes copywriting and complex coding; use Gemini Flash for high-volume automation, SEO generation, and long-context extraction.",
+      "zh": "高單價銷售文案同複雜寫 Code 用 Claude；大批量 SEO 生成、自動化同長文件摘要用 Gemini Flash。"
+    },
+    "keyDiffs": {
+      "en": ["Claude produces the most natural human-like prose", "Gemini Flash cuts bulk automation bills by 85%+", "Gemini natively ingests long audio and video files"],
+      "zh": ["Claude 文案語氣最自然、最冇機械感", "Gemini Flash 可將批量自動化帳單壓低 85% 以上", "Gemini 原生支援長影片與音訊直接輸入"]
+    }
+  },
+  {
+    "pair": "claude-vs-openai",
+    "toolA": "claude",
+    "toolB": "openai",
+    "verdict": {
+      "en": "Claude wins on writing tone and coding precision; OpenAI wins on multimodal voice/image tools and ecosystem breadth.",
+      "zh": "寫作質感同寫 Code 精準度 Claude 勝；多模態生態同整合廣度 OpenAI 勝。"
+    },
+    "keyDiffs": {
+      "en": ["Similar flagship API pricing (~$5–$6/1M blended tokens)", "Claude excels at nuanced brand voice and long instructions", "OpenAI offers native Realtime Voice and image generation"],
+      "zh": ["兩者旗艦模型 API 單價相近（約 US$5–$6/百萬 Tokens）", "Claude 更擅長跟從複雜品牌語氣指令", "OpenAI 具備原生實時語音同生圖生態"]
+    }
+  },
+  {
+    "pair": "deepseek-vs-openai",
+    "toolA": "deepseek",
+    "toolB": "openai",
+    "verdict": {
+      "en": "DeepSeek slashes API bills by over 90% with OpenAI-compatible code; OpenAI remains safer for strict Western enterprise compliance.",
+      "zh": "DeepSeek 用兼容 OpenAI 嘅程式碼即可慳超過 90% 費用；歐美合規要求嚴格嘅企業客則選 OpenAI。"
+    },
+    "keyDiffs": {
+      "en": ["DeepSeek is >10x cheaper than GPT-4o", "Drop-in SDK replacement takes under 2 minutes", "OpenAI has higher peak-hour uptime SLAs"],
+      "zh": ["DeepSeek 價格比 GPT-4o 平超過 10 倍", "只需改 Base URL 同 API Key 即可無縫切換", "OpenAI 高峰時段穩定度較高"]
+    }
+  },
+  {
+    "pair": "deepseek-vs-gemini",
+    "toolA": "deepseek",
+    "toolB": "gemini",
+    "verdict": {
+      "en": "Both are ultra-cheap; pick Gemini for multimodal/1M context and free tier, or DeepSeek for pure text reasoning at rock-bottom cost.",
+      "zh": "兩者都極平；要免費額度、多模態同百萬上下文揀 Gemini，純文字推理極致省錢揀 DeepSeek。"
+    },
+    "keyDiffs": {
+      "en": ["Gemini has a free API tier; DeepSeek is pay-as-you-go", "Gemini handles images, PDFs, and video natively", "DeepSeek excels at Chinese/English reasoning per dollar"],
+      "zh": ["Gemini 有免費 API 額度，DeepSeek 需按量付費", "Gemini 原生支援圖片、PDF 與影片輸入", "DeepSeek 純文字推理性價比極高"]
+    }
+  },
+  {
+    "pair": "deepseek-vs-claude",
+    "toolA": "deepseek",
+    "toolB": "claude",
+    "verdict": {
+      "en": "Use DeepSeek for bulk backend processing and drafts; reserve Claude for final client-facing copy and complex architecture.",
+      "zh": "批量背景處理同初稿用 DeepSeek；最終面向客戶嘅高質感文案同核心架構用 Claude。"
+    },
+    "keyDiffs": {
+      "en": ["DeepSeek costs ~15x less than Claude Sonnet", "Claude delivers superior editorial tone", "Hybrid routing gives 90% of quality at 15% of the cost"],
+      "zh": ["DeepSeek 費用比 Claude Sonnet 低約 15 倍", "Claude 編輯質感同細膩度明顯更佳", "混合路由策略可用 15% 成本做到 90% 質素"]
+    }
+  },
+  {
+    "pair": "make-vs-zapier",
+    "toolA": "make",
+    "toolB": "zapier",
+    "verdict": {
+      "en": "Make beats Zapier on price (3x–5x cheaper) and visual logic; Zapier only wins if you need an obscure connector with very low volume.",
+      "zh": "Make 喺價錢（平 3–5 倍）同複雜邏輯完勝 Zapier；只有極低用量兼要連冷門 App 先考慮 Zapier。"
+    },
+    "keyDiffs": {
+      "en": ["10,000 tasks on Zapier can exceed $150/mo vs ~$10–$20 on Make", "Make includes routers, filters, and error handlers visually", "Zapier has more total niche app integrations"],
+      "zh": ["每月 10,000 次執行 Zapier 可超過 US$150，Make 只需約 US$10–$20", "Make 視覺化流程圖更易處理複雜條件分支", "Zapier 內建冷門 App 數量較多"]
+    }
+  },
+  {
+    "pair": "n8n-vs-make",
+    "toolA": "n8n",
+    "toolB": "make",
+    "verdict": {
+      "en": "Choose n8n for multi-step AI Agents and per-execution billing; choose Make for faster visual onboarding with non-technical teams.",
+      "zh": "多步驟 AI Agent 同按整條流程計費揀 n8n；非技術團隊想最快上手揀 Make。"
+    },
+    "keyDiffs": {
+      "en": ["n8n charges per workflow run, Make charges per module operation", "n8n has native AI Agent & vector store nodes", "Make has a gentler learning curve for marketers"],
+      "zh": ["n8n 按整條流程計費，Make 按每個節點操作計費", "n8n 原生內建 AI Agent 同向量資料庫節點", "Make 對非技術市場人員更易上手"]
+    }
+  },
+  {
+    "pair": "n8n-vs-zapier",
+    "toolA": "n8n",
+    "toolB": "zapier",
+    "verdict": {
+      "en": "n8n saves 70%–90% over Zapier on multi-step AI workflows and gives you full AI Agent capabilities.",
+      "zh": "多步驟 AI 自動化上 n8n 比 Zapier 慳 70%–90%，兼且有原生 AI Agent 能力。"
+    },
+    "keyDiffs": {
+      "en": ["Massive cost advantage on 5+ step workflows", "n8n supports custom JS/Python code nodes cleanly", "Zapier requires less initial setup for simple 2-step Zaps"],
+      "zh": ["5 步以上流程 n8n 成本優勢極大", "n8n 支援直接寫 JS／Python 節點處理複雜資料", "Zapier 只係喺最簡單 2 步串接上更快"]
+    }
+  },
+  {
+    "pair": "n8n-selfhosted-vs-make",
+    "toolA": "n8n-selfhosted",
+    "toolB": "make",
+    "verdict": {
+      "en": "Self-hosted n8n on a $6 VPS gives unlimited runs and maximum B2B margin; Make removes all server maintenance.",
+      "zh": "自架 n8n 用 US$6 VPS 無限次執行、B2B 利潤最高；Make 勝在完全唔使理伺服器維護。"
+    },
+    "keyDiffs": {
+      "en": ["Flat ~$6/mo regardless of 1,000 or 100,000 executions", "Self-hosted keeps sensitive client data on your own server", "Make requires zero Docker or Linux knowledge"],
+      "zh": ["無論跑 1,000 定 100,000 次都係固定約 US$6/月", "自架版數據 100% 自控，啱私隱要求高嘅客戶", "Make 完全免維護、唔使識 Docker"]
+    }
+  },
+  {
+    "pair": "n8n-selfhosted-vs-zapier",
+    "toolA": "n8n-selfhosted",
+    "toolB": "zapier",
+    "verdict": {
+      "en": "Migrating heavy Zapier workflows to self-hosted n8n is one of the highest-ROI B2B services you can sell—often saving clients $200–$1,000/month.",
+      "zh": "幫企業將高用量 Zapier 搬去自架 n8n 係極好賣嘅 B2B 服務，好多時幫客每月直接慳 US$200–$1,000。"
+    },
+    "keyDiffs": {
+      "en": ["Up to 95% cost reduction at 50k+ monthly tasks", "Full control over data retention and webhooks", "Zapier is zero-maintenance for tiny teams"],
+      "zh": ["高用量下可慳高達 95% 月費", "完全掌控 Webhook 同數據留存", "Zapier 僅適合極低用量兼零 IT 資源嘅團隊"]
+    }
+  },
+  {
+    "pair": "n8n-selfhosted-vs-n8n",
+    "toolA": "n8n-selfhosted",
+    "toolB": "n8n",
+    "verdict": {
+      "en": "Start on n8n Cloud if you want zero DevOps; switch to Self-Hosted once you run multiple client workflows or exceed 2,500 runs/mo.",
+      "zh": "唔想理伺服器先用 n8n Cloud；開始接多個客或者用量過 2,500 次/月就轉自架慳錢。"
+    },
+    "keyDiffs": {
+      "en": ["$6/mo VPS vs $24+/mo Cloud plan", "Cloud includes managed updates, SSL, and support", "Self-hosted has no execution cap"],
+      "zh": ["US$6/月 VPS 對比 US$24+/月官方雲端版", "官方雲端版包自動更新、SSL 同技術支援", "自架版無執行次數上限"]
+    }
+  },
+  {
+    "pair": "elevenlabs-vs-heygen",
+    "toolA": "elevenlabs",
+    "toolB": "heygen",
+    "verdict": {
+      "en": "Use ElevenLabs for faceless voiceover channels at $5/mo; use HeyGen when you need an on-screen talking AI avatar.",
+      "zh": "唔出樣嘅 Faceless 配音頻道用 ElevenLabs（US$5/月起）；需要出鏡數字人講解先用 HeyGen。"
+    },
+    "keyDiffs": {
+      "en": ["ElevenLabs starts at $5/mo vs HeyGen at $29/mo", "HeyGen generates full talking-head video; ElevenLabs is audio-only", "Many creators combine ElevenLabs voice with HeyGen avatar"],
+      "zh": ["ElevenLabs US$5/月起，HeyGen US$29/月起", "HeyGen 生成完整講解影片，ElevenLabs 專攻頂級配音", "進階創作者常把兩者配合使用"]
+    }
+  },
+  {
+    "pair": "runway-vs-heygen",
+    "toolA": "runway",
+    "toolB": "heygen",
+    "verdict": {
+      "en": "Runway is for cinematic B-roll and visual ads; HeyGen is for talking-head explainers and personal IP videos.",
+      "zh": "Runway 適合電影感 B-roll 同創意廣告；HeyGen 適合口播講解同個人 IP 短片。"
+    },
+    "keyDiffs": {
+      "en": ["Runway excels at camera motion and visual scenes", "HeyGen excels at lip-synced human presenters", "Runway starts lower ($15/mo vs $29/mo)"],
+      "zh": ["Runway 強項係運鏡同視覺場景生成", "HeyGen 強項係真人嘴形同步口播", "Runway 入門價較低（US$15 vs US$29）"]
+    }
+  },
+  {
+    "pair": "capcut-vs-heygen",
+    "toolA": "capcut",
+    "toolB": "heygen",
+    "verdict": {
+      "en": "CapCut Pro ($9.99/mo) is far cheaper for part-time creators editing real or stock footage; HeyGen is for fully camera-free avatars.",
+      "zh": "CapCut Pro（US$9.99/月）對肯做簡單剪輯嘅 Part-time 創作者平一大截；完全唔想出鏡先用 HeyGen。"
+    },
+    "keyDiffs": {
+      "en": ["CapCut has flat monthly pricing with unlimited exports", "HeyGen charges per minute for AI avatars", "CapCut includes viral templates and bilingual auto-captions"],
+      "zh": ["CapCut 固定月費無限出片", "HeyGen 按數字人影片分鐘計費", "CapCut 內建爆款範本同雙語自動字幕"]
+    }
+  },
+  {
+    "pair": "capcut-vs-runway",
+    "toolA": "capcut",
+    "toolB": "runway",
+    "verdict": {
+      "en": "Use CapCut as your daily short-form assembly engine; only add Runway when you need bespoke AI B-roll.",
+      "zh": "日常短片組裝同字幕用 CapCut；需要客製化 AI 特效畫面先加購 Runway。"
+    },
+    "keyDiffs": {
+      "en": ["CapCut is a full timeline editor; Runway is a generative clip tool", "CapCut is flat-rate; Runway burns credits per generation", "Best solo workflow: CapCut + occasional free stock/AI visuals"],
+      "zh": ["CapCut 係完整時間線剪輯工具，Runway 專攻生成片段", "CapCut 固定月費，Runway 按次扣點", "最慳錢組合：CapCut 配免費素材／少量 AI 畫面"]
+    }
+  },
+  {
+    "pair": "capcut-vs-elevenlabs",
+    "toolA": "capcut",
+    "toolB": "elevenlabs",
+    "verdict": {
+      "en": "CapCut's built-in TTS is good enough for $0–$10 testing; upgrade to ElevenLabs when voice realism drives retention.",
+      "zh": "初期試水溫用 CapCut 內建配音已夠用；想大幅提升完播率同質感就加配 ElevenLabs。"
+    },
+    "keyDiffs": {
+      "en": ["ElevenLabs voice quality is noticeably more human", "CapCut bundles editing, captions, and basic voices in one fee", "ElevenLabs offers API automation for bulk voiceovers"],
+      "zh": ["ElevenLabs 聲音真實度同情感明顯更高", "CapCut 一份月費包晒剪片、字幕同基本配音", "ElevenLabs 提供 API 可全自動批量配音"]
+    }
+  },
+  {
+    "pair": "midjourney-vs-runway",
+    "toolA": "midjourney",
+    "toolB": "runway",
+    "verdict": {
+      "en": "Midjourney ($10/mo) generates superior still visuals and thumbnails; Runway animates those stills into video clips.",
+      "zh": "Midjourney（US$10/月）生靜態封面同底圖最強；Runway 負責將靜態圖變成動態影片。"
+    },
+    "keyDiffs": {
+      "en": ["Midjourney is image-focused; Runway is video-focused", "Midjourney is cheaper to iterate on visual concepts", "Pro workflow: generate keyframe in Midjourney, animate in Runway"],
+      "zh": ["Midjourney 專攻圖片，Runway 專攻影片", "Midjourney 反覆試風格成本低好多", "專業流程：先用 Midjourney 出定格圖，再用 Runway 轉動態"]
+    }
+  },
+  {
+    "pair": "midjourney-vs-gemini",
+    "toolA": "midjourney",
+    "toolB": "gemini",
+    "verdict": {
+      "en": "Midjourney wins on artistic style and thumbnails; Gemini wins on automated API pipelines and text-heavy graphics.",
+      "zh": "藝術質感同封面審美 Midjourney 勝；自動化 API 流程同文字排版 Gemini 勝。"
+    },
+    "keyDiffs": {
+      "en": ["Gemini has API access; Midjourney has no official public API", "Midjourney excels at cinematic lighting", "Gemini integrates text + image in one low-cost platform"],
+      "zh": ["Gemini 有官方 API 可全自動串接，Midjourney 無公開 API", "Midjourney 電影光影質感領先", "Gemini 一個平台包辦文字同圖片自動化"]
+    }
+  },
+  {
+    "pair": "perplexity-vs-openai",
+    "toolA": "perplexity",
+    "toolB": "openai",
+    "verdict": {
+      "en": "Perplexity is faster for cited research and B2B prospect prep; OpenAI is better for general workflows and API automation.",
+      "zh": "要實時引用來源同快速背調用 Perplexity；要做全面任務同 API 自動化用 OpenAI。"
+    },
+    "keyDiffs": {
+      "en": ["Perplexity puts clickable sources front and center", "OpenAI offers broader coding, canvas, and custom GPT tools", "Both cost $20/mo for Pro web plans"],
+      "zh": ["Perplexity 每個答案都附帶清晰來源連結", "OpenAI 具備更全面嘅寫 Code 同自訂工具能力", "兩者網頁 Pro 版同樣係 US$20/月"]
+    }
+  },
+  {
+    "pair": "perplexity-vs-gemini",
+    "toolA": "perplexity",
+    "toolB": "gemini",
+    "verdict": {
+      "en": "Perplexity shines for quick cited web answers; Gemini shines for analyzing your own massive PDFs, sheets, and API automation.",
+      "zh": "快速查證網頁資料用 Perplexity；分析大量自家文件同做 API 自動化用 Gemini。"
+    },
+    "keyDiffs": {
+      "en": ["Perplexity focuses on live web synthesis", "Gemini integrates deeply with Google Workspace and free API", "Gemini Flash API is far cheaper for automated scripts"],
+      "zh": ["Perplexity 專注實時網頁綜合整理", "Gemini 深度整合 Google 生態兼有免費 API", "自動化腳本用 Gemini Flash 成本低好多"]
+    }
+  },
+  {
+    "pair": "perplexity-vs-claude",
+    "toolA": "perplexity",
+    "toolB": "claude",
+    "verdict": {
+      "en": "Research with Perplexity, then write final copy or code with Claude—each dominates its half of the workflow.",
+      "zh": "用 Perplexity 搵資料查證，再交俾 Claude 寫最終文案同程式，兩者分工最屈機。"
+    },
+    "keyDiffs": {
+      "en": ["Perplexity excels at real-time web discovery", "Claude excels at long-form writing and code quality", "Using both beats forcing one tool to do everything"],
+      "zh": ["Perplexity 擅長實時資料搜集", "Claude 擅長長文質感同程式架構", "分工使用效果遠勝單一工具"]
+    }
+  },
+  {
+    "pair": "notion-ai-vs-make",
+    "toolA": "notion-ai",
+    "toolB": "make",
+    "verdict": {
+      "en": "Notion is your database & SOP brain; Make is the automation glue that moves data into and out of Notion automatically.",
+      "zh": "Notion 係你嘅資料庫同 SOP 大腦；Make 係負責自動搬運資料入 Notion 嘅神經系統。"
+    },
+    "keyDiffs": {
+      "en": ["Notion stores CRM/content queues; Make triggers actions across apps", "Together they form a $0–$10/mo B2B client portal", "Both offer high recurring affiliate commissions (20%–50%)"],
+      "zh": ["Notion 存資料同排程，Make 負責跨軟件自動觸發", "兩者合體只需 US$0–$10/月就做到 B2B 客戶管理系統", "兩者都有極高持續聯盟分潤（20%–50%）"]
+    }
+  },
+  {
+    "pair": "notion-ai-vs-n8n",
+    "toolA": "notion-ai",
+    "toolB": "n8n",
+    "verdict": {
+      "en": "Use Notion as the human-friendly dashboard and n8n as the AI Agent backend doing the heavy lifting.",
+      "zh": "用 Notion 做俾人睇嘅清爽介面，用 n8n 做背後跑 AI Agent 嘅自動化引擎。"
+    },
+    "keyDiffs": {
+      "en": ["Notion is easy for non-technical clients to view", "n8n handles complex AI Agent logic and API calls", "Classic B2B agency delivery stack"],
+      "zh": ["Notion 介面靚、中小企老闆最易睇明", "n8n 負責複雜 AI 邏輯同 API 串接", "係 B2B 自動化代工最經典嘅交付組合"]
+    }
+  },
+  {
+    "pair": "notion-ai-vs-zapier",
+    "toolA": "notion-ai",
+    "toolB": "zapier",
+    "verdict": {
+      "en": "Notion AI summarizes docs inside your workspace; Zapier connects Notion to 7,000+ external apps (though Make/n8n is cheaper).",
+      "zh": "Notion AI 幫你整理內部文件；Zapier 負責連接外部 App（但預算有限建議用 Make/n8n 取代 Zapier）。"
+    },
+    "keyDiffs": {
+      "en": ["Notion AI works strictly inside Notion pages", "Zapier bridges Notion to Gmail, Slack, and CRMs", "Make or n8n replaces Zapier at a fraction of the cost"],
+      "zh": ["Notion AI 集中處理內部筆記同資料庫", "Zapier 連接外部電郵、Slack 同 CRM", "改用 Make 或 n8n 串接 Notion 可慳大筆月費"]
+    }
+  },
+  {
+    "pair": "cloudflare-vs-n8n-selfhosted",
+    "toolA": "cloudflare",
+    "toolB": "n8n-selfhosted",
+    "verdict": {
+      "en": "Use Cloudflare Pages ($0) to host your SEO websites & calculators; use a $6 VPS with n8n for background automations.",
+      "zh": "用 Cloudflare Pages（$0）免費託管 SEO 網站同計算機；用 US$6 VPS 跑 n8n 做背景自動化。"
+    },
+    "keyDiffs": {
+      "en": ["Cloudflare Pages is 100% free with unlimited bandwidth", "Self-hosted n8n runs stateful multi-step workflows 24/7", "Combined stack costs $0–$6/month total"],
+      "zh": ["Cloudflare Pages 真正 $0 無限流量", "自架 n8n 適合 24/7 跑複雜背景流程", "兩者加埋總成本只需 US$0–$6/月"]
+    }
+  },
+  {
+    "pair": "cloudflare-vs-make",
+    "toolA": "cloudflare",
+    "toolB": "make",
+    "verdict": {
+      "en": "Cloudflare Workers handles lightweight webhooks for $0; Make is better when you want visual drag-and-drop app integrations.",
+      "zh": "輕量 Webhook 同靜態站用 Cloudflare 零成本搞掂；要視覺化拖拉串接幾十個 SaaS 就用 Make。"
+    },
+    "keyDiffs": {
+      "en": ["Cloudflare gives 100k free Workers requests/day", "Make requires zero coding for CRM/email/social automations", "Great pair for solo builders"],
+      "zh": ["Cloudflare 每日送 10 萬次免費 Workers 請求", "Make 完全免寫 Code 即可串接 CRM／電郵／社群", "個人創業者最佳免費＋低成本組合"]
+    }
+  },
+  {
+    "pair": "elevenlabs-vs-runway",
+    "toolA": "elevenlabs",
+    "toolB": "runway",
+    "verdict": {
+      "en": "ElevenLabs powers the voice track; Runway powers the custom video B-roll. Start with ElevenLabs first for the cheapest faceless channel.",
+      "zh": "ElevenLabs 負責頂級人聲，Runway 負責 AI 畫面。零成本起步先買 ElevenLabs 配免費素材最抵。"
+    },
+    "keyDiffs": {
+      "en": ["ElevenLabs ($5/mo) is 3x cheaper to start than Runway ($15/mo)", "Audio quality matters more than AI video for Shorts retention", "Combine both only after your channel validates"],
+      "zh": ["ElevenLabs（US$5/月）入門門檻比 Runway（US$15/月）低 3 倍", "短片完播率入面，清晰自然嘅配音比純 AI 畫面更關鍵", "頻道有流量後先需要加購 Runway"]
+    }
+  },
+  {
+    "pair": "openai-vs-perplexity",
+    "toolA": "openai",
+    "toolB": "perplexity",
+    "verdict": {
+      "en": "Pick OpenAI if you build automations via API; pick Perplexity if your daily work is fast web research with citations.",
+      "zh": "要寫 API 自動化揀 OpenAI；每日需要快速查證資料同來源揀 Perplexity。"
+    },
+    "keyDiffs": {
+      "en": ["OpenAI dominates developer API tooling", "Perplexity saves time on citation-backed research", "Same $20/mo consumer subscription tier"],
+      "zh": ["OpenAI 開發者 API 生態最強", "Perplexity 查資料同附來源最快", "個人月費版同樣係 US$20/月"]
+    }
+  },
+  {
+    "pair": "make-vs-n8n-selfhosted",
+    "toolA": "make",
+    "toolB": "n8n-selfhosted",
+    "verdict": {
+      "en": "Make is faster for your first 1–2 client demos; self-hosted n8n maximizes recurring profit margin once you scale B2B retainers.",
+      "zh": "頭 1–2 個客快速做 Demo 用 Make 最快；開始儲到 B2B 月費維護客後轉自架 n8n 利潤最高。"
+    },
+    "keyDiffs": {
+      "en": ["Make free tier lets you build demos for $0", "Self-hosted n8n eliminates per-operation overage bills", "Both are top skills for B2B AI consultants"],
+      "zh": ["Make 免費版可 $0 快速起 Demo 俾客睇", "自架 n8n 徹底消除超額執行費", "兩者都係 B2B AI 顧問必備核心工具"]
+    }
+  },
+  {
+    "pair": "gemini-vs-openai",
+    "toolA": "gemini",
+    "toolB": "openai",
+    "verdict": {
+      "en": "Gemini Flash is the clear winner for budget-conscious builders and high-volume bilingual SEO automation.",
+      "zh": "對零成本創業者同高頻雙語 SEO 自動化而言，Gemini Flash 性價比明顯完勝。"
+    },
+    "keyDiffs": {
+      "en": ["Free API tier lets you launch at $0", "1M+ token context simplifies document workflows", "OpenAI remains a solid fallback for legacy plugins"],
+      "zh": ["免費 API 額度支援 $0 啟動", "百萬 Token 上下文令文件處理更簡單", "OpenAI 適合作為舊系統備用方案"]
+    }
+  },
+  {
+    "pair": "zapier-vs-make",
+    "toolA": "zapier",
+    "toolB": "make",
+    "verdict": {
+      "en": "Switching from Zapier to Make typically cuts monthly automation bills by 60%–80% with zero loss in capability.",
+      "zh": "由 Zapier 轉去 Make 通常可以直接慳 60%–80% 自動化月費，功能仲更靈活。"
+    },
+    "keyDiffs": {
+      "en": ["Huge monthly savings above 1,000 tasks", "Make supports complex data transformation natively", "Zapier only wins on tiny 2-step workflows"],
+      "zh": ["超過每月 1,000 次任務即慳大筆錢", "Make 原生支援複雜資料轉換", "Zapier 只喺極簡單 2 步流程有少許速度優勢"]
+    }
+  }
+]

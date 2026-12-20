@@ -1,0 +1,15 @@
+{
+  "siteName": "AIStackCalc",
+  "tagline": {
+    "en": "AI & Automation Cost Calculator + Cheaper Alternatives",
+    "zh": "AI 與自動化工具成本計算機＋省錢替代方案"
+  },
+  "baseUrl": "https://aistackcalc.pages.dev",
+  "b2bBookingUrl": "mailto:hello@example.com?subject=Free%2015-Min%20AI%20Automation%20Audit",
+  "contactEmail": "hello@example.com",
+  "currencies": {
+    "USD": { "symbol": "$", "rate": 1.0, "label": "USD ($)" },
+    "HKD": { "symbol": "HK$", "rate": 7.8, "label": "HKD (HK$)" },
+    "TWD": { "symbol": "NT$", "rate": 32.5, "label": "TWD (NT$)" }
+  }
+}
