@@ -5,8 +5,9 @@
     "zh": "AI 與自動化工具成本計算機＋省錢替代方案"
   },
   "baseUrl": "https://ai-cost-hub-9m7.pages.dev",
-  "b2bBookingUrl": "mailto:hello@example.com?subject=Free%2015-Min%20AI%20Automation%20Audit",
-  "contactEmail": "hello@example.com",
+  "b2bBookingUrl": "https://wa.me/85247565533?text=%E6%83%B3%E5%85%8D%E8%B2%BB%E8%A9%95%E4%BC%B0AI%E8%87%AA%E5%8B%95%E5%8C%96%E6%96%B9%E6%A1%88",
+  "contactEmail": "shunhang331@gmail.com",
+  "socialHandle": "@Hangggg123",
   "currencies": {
     "USD": { "symbol": "$", "rate": 1.0, "label": "USD ($)" },
     "HKD": { "symbol": "HK$", "rate": 7.8, "label": "HKD (HK$)" },
