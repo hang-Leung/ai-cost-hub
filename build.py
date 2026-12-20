@@ -143,6 +143,7 @@ def render_layout(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="0UR4dY3hEoDSfSZ4aADcwcZ0Eus8LluhwTu15DAwLWc" />
   <title>{html.escape(title)} | {html.escape(cfg['siteName'])}</title>
   <meta name="description" content="{html.escape(description)}" />
   <link rel="canonical" href="{html.escape(canonical)}" />
@@ -213,6 +214,7 @@ def build() -> int:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="0UR4dY3hEoDSfSZ4aADcwcZ0Eus8LluhwTu15DAwLWc" />
   <title>{html.escape(cfg['siteName'])} — AI & Automation Cost Calculator</title>
   <meta http-equiv="refresh" content="0; url=/zh/" />
   <link rel="stylesheet" href="/assets/style.css" />
