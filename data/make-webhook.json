@@ -1,4 +1,0 @@
-{
-  "_instructions": "Paste your Make.com Custom Webhook URL below once your Make Scenario is ready (e.g. https://hook.eu1.make.com/xxxx). Leave empty to save drafts locally in content-queue/ready-to-post/ without triggering Make.",
-  "webhookUrl": ""
-}
