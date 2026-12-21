@@ -1,4 +1,4 @@
-"""Weekly automated bilingual Faceless Shorts/Reels & Threads content generator."""
+"""Weekly automated bilingual Faceless Shorts/Reels & Threads content generator (EN + Formal Traditional Chinese)."""
 
 from __future__ import annotations
 
@@ -50,13 +50,13 @@ def generate_batch() -> Path:
         lines.extend([
             f"### Short #{idx}: {ta['name']} vs {tb['name']}",
             "",
-            "**[廣東話 / 繁中版 — IG Reels / YouTube Shorts]**",
-            f"- **0–3s Hook（視覺大字）**：仲用緊 {ta['name']}？隨時每個月交緊冤枉錢！",
-            f"- **3–12s 數據對比（錄屏計算機）**：基本月費 {ta['name']} US${ta['monthlyBaseUsd']} vs {tb['name']} US${tb['monthlyBaseUsd']}。{comp['keyDiffs']['zh'][0]}。",
+            "**[繁體中文書面語版 — @aistackcalc.hk IG Reels / YouTube Shorts]**",
+            f"- **0–3s Hook（視覺大字）**：還在用 {ta['name']} 嗎？小心每個月都在多花冤枉錢！",
+            f"- **3–12s 數據對比（錄屏計算機）**：基本月費 {ta['name']} US${ta['monthlyBaseUsd']} 對比 {tb['name']} US${tb['monthlyBaseUsd']}。{comp['keyDiffs']['zh'][0]}。",
             f"- **12–22s 一句話結論**：{comp['verdict']['zh']}",
-            f"- **22–30s CTA**：我寫咗個免費 AI 成本計算機，入 Bio 連結即刻計下你每月可以慳幾多！({url_zh})",
+            f"- **22–30s CTA**：我開發了一個 100% 免費的 AI 成本計算機，點擊主頁連結立即試算你每月可省多少！({url_zh})",
             "",
-            "**[English Version — YouTube Shorts / TikTok]**",
+            "**[English Version — @aistackcalc YouTube Shorts / Reels]**",
             f"- **0–3s Hook**: Stop overpaying for {ta['name']} before checking this comparison.",
             f"- **3–12s Data Proof**: {comp['keyDiffs']['en'][0]}. Base monthly: ${ta['monthlyBaseUsd']} vs ${tb['monthlyBaseUsd']}.",
             f"- **12–22s Verdict**: {comp['verdict']['en']}",
@@ -76,8 +76,8 @@ def generate_batch() -> Path:
         tb = tools_by_slug[comp["toolB"]]
         lines.extend([
             f"### Post #{idx}: {ta['name']} vs {tb['name']}",
-            f"- **ZH (Threads / IG)**：好多人問 {ta['name']} 定 {tb['name']} 抵用？一句講完：{comp['verdict']['zh']} 我整咗個 100% 免費嘅雙語 AI 成本計算機，支援港幣／台幣／美金即時試算，Link 放留言區 👇",
-            f"- **EN (X / LinkedIn)**：{ta['name']} vs {tb['name']} in 10 seconds: {comp['verdict']['en']} Built a free client-side calculator to compare your exact monthly stack cost: {base_url}/en/compare/{comp['pair']}/",
+            f"- **ZH (@aistackcalc.hk)**：很多人常問 {ta['name']} 還是 {tb['name']} 更划算？一句話總結：{comp['verdict']['zh']} 我做了一個 100% 免費的雙語 AI 成本計算機，支援港幣／台幣／美金即時試算，連結放在留言區 👇",
+            f"- **EN (@aistackcalc)**：{ta['name']} vs {tb['name']} in 10 seconds: {comp['verdict']['en']} Built a free client-side calculator to compare your exact monthly stack cost: {base_url}/en/compare/{comp['pair']}/",
             "",
         ])
 

@@ -21,6 +21,8 @@ UI = {
         "home": "Calculator",
         "tools": "Tools",
         "compare": "Comparisons",
+        "services": "B2B Services",
+        "b2b_demo_btn": "View Packages & Live Demo →",
         "hero_badge": "100% Free Client-Side Calculator · EN / 繁中",
         "hero_title": "Stop Overpaying for AI & Automation Tools",
         "hero_desc": "Compare real monthly costs across OpenAI, Gemini, Claude, Make, Zapier, n8n, ElevenLabs, and HeyGen—and find cheaper alternatives instantly.",
@@ -60,6 +62,8 @@ UI = {
         "home": "成本計算機",
         "tools": "AI 工具庫",
         "compare": "方案對比",
+        "services": "B2B 自動化服務",
+        "b2b_demo_btn": "查看方案與互動 Demo →",
         "hero_badge": "100% 免費純前端計算機 · 支援 HKD / TWD / USD",
         "hero_title": "別再為 AI 與自動化工具多花冤枉錢",
         "hero_desc": "一鍵比較 OpenAI、Gemini、Claude、Make、Zapier、n8n、ElevenLabs 與 HeyGen 真實月費，立即找出節省高達 80% 的替代方案。",
@@ -114,7 +118,10 @@ def b2b_banner(lang: str, cfg: dict) -> str:
         <h2 style="margin:4px 0 8px;">{html.escape(t['b2b_title'])}</h2>
         <p class="muted" style="margin:0; max-width:620px;">{html.escape(t['b2b_desc'])}</p>
       </div>
-      <a class="btn btn-green" href="{html.escape(cfg['b2bBookingUrl'])}">{html.escape(t['b2b_btn'])}</a>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-outline" href="/{lang}/services/">{html.escape(t['b2b_demo_btn'])}</a>
+        <a class="btn btn-green" href="{html.escape(cfg['b2bBookingUrl'])}" target="_blank" rel="noopener noreferrer">{html.escape(t['b2b_btn'])}</a>
+      </div>
     </section>
     """
 
@@ -164,6 +171,7 @@ def render_layout(
         <a class="pill-btn" href="/{lang}/">{html.escape(t['home'])}</a>
         <a class="pill-btn" href="/{lang}/#tools">{html.escape(t['tools'])}</a>
         <a class="pill-btn" href="/{lang}/#comparisons">{html.escape(t['compare'])}</a>
+        <a class="pill-btn" href="/{lang}/services/">{html.escape(t['services'])}</a>
         <select id="currency-select" class="currency-select" aria-label="Currency">
           <option value="USD">USD ($)</option>
           <option value="HKD">HKD (HK$)</option>
@@ -590,6 +598,148 @@ def build() -> int:
                 ),
             )
             sitemap_urls.append(f"{base_url}/{lang}/compare/{comp['pair']}/")
+
+        # 5. B2B Services + Interactive ROI Calculator + Simulated AI Chat Demo page
+        wa_base = "https://wa.me/85247565533?text="
+        is_zh = lang == "zh"
+        svc_title = (
+            "香港／台灣中小企 B2B AI 自動化代工方案與互動 Demo"
+            if is_zh
+            else "Done-For-You B2B AI Automation Packages & Live Demo"
+        )
+        svc_desc = (
+            "固定報價、7–14 天快速交付：24 小時 WhatsApp/IG AI 客服預約機械人、社群短片內容自動化 SOP、報價單與內部知識庫自動化。"
+            if is_zh
+            else "Fixed-price, 7–14 day delivery: 24/7 WhatsApp/IG AI lead & booking bots, automated content pipelines, and internal CRM/invoice workflows."
+        )
+        svc_body = f"""
+        <section class="hero">
+          <span class="badge badge-green">{'固定報價 · 7–14 天快速交付' if is_zh else 'Fixed-Scope · 7–14 Day Delivery'}</span>
+          <h1>{html.escape(svc_title)}</h1>
+          <p class="lead">{html.escape(svc_desc)}</p>
+        </section>
+
+        <section id="b2b-chat-demo" data-lang="{lang}" class="card">
+          <h2 style="margin-top:0;">{'互動實機示範：24/7 AI 自動覆客與 CRM 登記' if is_zh else 'Interactive Live Demo: 24/7 AI Auto-Reply & CRM Capture'}</h2>
+          <p class="muted" style="margin-top:0;">{'點擊下方常見客戶情境或自行輸入問題，立即體驗 AI 如何在 1 秒內精準回覆並自動寫入 CRM：' if is_zh else 'Click a common customer scenario below or type your own question to see how an AI agent replies in <1s and logs leads automatically:'}</p>
+          <div class="preset-row">
+            <button type="button" class="pill-btn" data-preset="clinic">{'🏥 醫美／診所週末預約查詢' if is_zh else '🏥 Clinic Booking Inquiry'}</button>
+            <button type="button" class="pill-btn" data-preset="ecom">{'📦 網店運費與出貨查詢' if is_zh else '📦 E-commerce Shipping Query'}</button>
+            <button type="button" class="pill-btn" data-preset="course">{'🎓 課程新手報讀諮詢' if is_zh else '🎓 Course / Training Inquiry'}</button>
+          </div>
+          <div id="chat-messages" class="chat-box">
+            <div class="chat-msg chat-ai">{'您好！我是 AIStackCalc 企業 AI 客服示範助理。請點擊上方情境按鈕，或直接輸入任何客戶常見問題測試回覆效果！' if is_zh else 'Hi! I am the AIStackCalc B2B AI Assistant Demo. Click any preset above or type a customer question below to test instant replies!'}</div>
+          </div>
+          <div class="chat-input-row">
+            <input id="chat-user-input" type="text" placeholder="{'輸入客戶查詢測試（例如：請問報價多少？）' if is_zh else 'Type a sample customer question...'}" />
+            <button id="chat-send-btn" type="button" class="btn">{'發送測試' if is_zh else 'Send'}</button>
+          </div>
+        </section>
+
+        <section id="b2b-roi-calc" data-lang="{lang}" class="card">
+          <h2 style="margin-top:0;">{'企業導入 AI 自動化回本計算機（ROI）' if is_zh else 'B2B AI Automation ROI & Payback Calculator'}</h2>
+          <div class="calc-grid">
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="roi-hours">{'每人每日重複工序時數' if is_zh else 'Daily Repetitive Hours / Staff'}</label>
+                <span id="roi-val-hours" class="slider-val">2h</span>
+              </div>
+              <input id="roi-hours" type="range" min="1" max="8" step="0.5" value="2" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="roi-people">{'相關團隊人數' if is_zh else 'Team Members Affected'}</label>
+                <span id="roi-val-people" class="slider-val">2</span>
+              </div>
+              <input id="roi-people" type="range" min="1" max="15" step="1" value="2" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="roi-rate">{'平均時薪估算' if is_zh else 'Avg. Hourly Cost'}</label>
+                <span id="roi-val-rate" class="slider-val">$15</span>
+              </div>
+              <input id="roi-rate" type="range" min="10" max="50" step="1" value="15" />
+            </div>
+          </div>
+          <div class="summary-strip">
+            <div class="stat-box">
+              <div class="stat-label">{'每月可節省工時（80% 自動化）' if is_zh else 'Monthly Hours Saved (80% Automated)'}</div>
+              <div id="roi-hours-saved" class="stat-num">0h</div>
+            </div>
+            <div class="stat-box highlight">
+              <div class="stat-label">{'每月等值人手成本節省' if is_zh else 'Est. Monthly Payroll Value Saved'}</div>
+              <div id="roi-money-saved" class="stat-num" style="color:var(--accent-2);">$0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">{'對比入門方案預計回本週期' if is_zh else 'Est. Payback Period (Starter)'}</div>
+              <div id="roi-payback" class="stat-num">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section style="margin-top:28px;">
+          <h2>{'三大固定報價自動化套餐' if is_zh else '3 Fixed-Scope Automation Packages'}</h2>
+          <div class="grid-3">
+            <div class="card pkg-card">
+              <div>
+                <span class="badge badge-green">{'最受歡迎 · 7 天交付' if is_zh else 'Most Popular · 7 Days'}</span>
+                <h3 style="margin:6px 0;">{'套餐 A：24/7 WhatsApp & IG AI 客服預約機械人' if is_zh else 'Package A: 24/7 WhatsApp & IG AI Lead Bot'}</h3>
+                <div class="pkg-price" data-usd="870">$870</div>
+                <p class="muted" style="font-size:0.86rem; margin-top:0;">{'一次性建置費（可選月費維護 ' if is_zh else 'One-time setup (optional maintenance '}<span data-usd="230">$230</span>{'/月）' if is_zh else '/mo)'}</p>
+                <ul class="pros" style="padding-left:18px; font-size:0.9rem;">
+                  <li>{'24 小時自然繁中／英文自動回覆常見查詢' if is_zh else '24/7 bilingual AI replies trained on your FAQ'}</li>
+                  <li>{'自動收集姓名、電話與預約時段寫入 CRM' if is_zh else 'Auto-capture leads & bookings to Sheets/Notion'}</li>
+                  <li>{'複雜查詢自動標籤並通知真人接手' if is_zh else 'Smart escalation to human staff when needed'}</li>
+                </ul>
+              </div>
+              <a class="btn btn-green" style="text-align:center;" href="{wa_base}%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%A5%97%E9%A4%90A%EF%BC%9A24%E5%B0%8F%E6%99%82AI%E5%AE%A2%E6%9C%8D%E9%A0%90%E7%B4%84%E6%A9%9F%E6%A2%B0%E4%BA%BA" target="_blank" rel="noopener noreferrer">{'WhatsApp 查詢套餐 A →' if is_zh else 'Inquire Package A →'}</a>
+            </div>
+
+            <div class="card pkg-card">
+              <div>
+                <span class="badge">{'個人 IP 與行銷團隊 · 10 天交付' if is_zh else 'Marketing Teams · 10 Days'}</span>
+                <h3 style="margin:6px 0;">{'套餐 B：社群與短影音 AI 自動化內容流水線' if is_zh else 'Package B: Automated Content & Shorts SOP'}</h3>
+                <div class="pkg-price" data-usd="1130">$1,130</div>
+                <p class="muted" style="font-size:0.86rem; margin-top:0;">{'一次性建置費（可選月費優化 ' if is_zh else 'One-time setup (optional retainer '}<span data-usd="280">$280</span>{'/月）' if is_zh else '/mo)'}</p>
+                <ul class="pros" style="padding-left:18px; font-size:0.9rem;">
+                  <li>{'專屬品牌語氣 AI 選題＋短片腳本＋貼文生成器' if is_zh else 'Brand-tuned AI topic, script & caption pipeline'}</li>
+                  <li>{'自動寫入 Notion 內容排程日曆' if is_zh else 'Auto-populated Notion content calendar'}</li>
+                  <li>{'附完整團隊 SOP 文件與 60 分鐘線上培訓' if is_zh else 'Full team SOP documentation + 60-min training'}</li>
+                </ul>
+              </div>
+              <a class="btn" style="text-align:center;" href="{wa_base}%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%A5%97%E9%A4%90B%EF%BC%9A%E7%A4%BE%E7%BE%A4%E8%88%87%E7%9F%AD%E5%BD%B1%E9%9F%B3AI%E8%87%AA%E5%8B%95%E5%8C%96%E6%B5%81%E6%B0%B4%E7%B7%9A" target="_blank" rel="noopener noreferrer">{'WhatsApp 查詢套餐 B →' if is_zh else 'Inquire Package B →'}</a>
+            </div>
+
+            <div class="card pkg-card">
+              <div>
+                <span class="badge">{'中小企降本增效 · 14 天交付' if is_zh else 'SME Ops · 14 Days'}</span>
+                <h3 style="margin:6px 0;">{'套餐 C：報價單／發票自動整理＋內部 AI 知識庫' if is_zh else 'Package C: Auto Invoice/CRM & Internal AI Hub'}</h3>
+                <div class="pkg-price" data-usd="1540">$1,540</div>
+                <p class="muted" style="font-size:0.86rem; margin-top:0;">{'一次性建置費（可選月費維護 ' if is_zh else 'One-time setup (optional maintenance '}<span data-usd="360">$360</span>{'/月）' if is_zh else '/mo)'}</p>
+                <ul class="pros" style="padding-left:18px; font-size:0.9rem;">
+                  <li>{'自動讀取 PDF 報價單／發票寫入 Excel／Notion' if is_zh else 'Auto-parse PDF quotes/invoices into Sheets/CRM'}</li>
+                  <li>{'企業內部 AI SOP 問答助手（加速新人培訓）' if is_zh else 'Internal AI SOP assistant for fast onboarding'}</li>
+                  <li>{'可部署於自有伺服器／NAS 確保商業資料私隱' if is_zh else 'Self-hosted/NAS deployment option for full privacy'}</li>
+                </ul>
+              </div>
+              <a class="btn btn-outline" style="text-align:center;" href="{wa_base}%E6%83%B3%E6%9F%A5%E8%A9%A2%E5%A5%97%E9%A4%90C%EF%BC%9A%E5%A0%B1%E5%83%B9%E5%96%AE%E8%87%AA%E5%8B%95%E6%95%B4%E7%90%86%E8%88%87AI%E7%9F%A5%E8%AD%98%E5%BA%AB" target="_blank" rel="noopener noreferrer">{'WhatsApp 查詢套餐 C →' if is_zh else 'Inquire Package C →'}</a>
+            </div>
+          </div>
+        </section>
+        """
+
+        write_html(
+            f"{lang}/services/index.html",
+            render_layout(
+                lang=lang,
+                rel_route="services/",
+                title=svc_title,
+                description=svc_desc,
+                body_html=svc_body,
+                cfg=cfg,
+            ),
+        )
+        sitemap_urls.append(f"{base_url}/{lang}/services/")
 
     # robots.txt & sitemap.xml
     (DIST_DIR / "robots.txt").write_text(

@@ -8,20 +8,20 @@
     "unitPriceUsd": 5.0,
     "unitScale": 1,
     "unitLabel": { "en": "per 1M blended tokens", "zh": "每 100 萬綜合 Tokens" },
-    "freeTier": { "en": "ChatGPT Free tier; API requires prepaid credits.", "zh": "ChatGPT 有免費版；API 需預付充值。" },
+    "freeTier": { "en": "ChatGPT Free tier; API requires prepaid credits.", "zh": "ChatGPT 提供免費版；API 需預付儲值。" },
     "summary": {
       "en": "Industry-standard general-purpose LLM with strong reasoning, vision, and huge ecosystem support.",
-      "zh": "最主流通用大模型，生態最完整，適合客服、文案同多模態任務。"
+      "zh": "最主流的通用大型語言模型，生態最完整，適合客服、文案與多模態商業應用。"
     },
     "pros": {
       "en": ["Broadest third-party integrations", "Strong multimodal & structured JSON output", "GPT-4o-mini offers much lower cost for simple tasks"],
-      "zh": ["第三方插件與整合支援最齊全", "多模態與結構化 JSON 輸出穩定", "另有 GPT-4o-mini 適合低成本簡單任務"]
+      "zh": ["第三方插件與工具整合支援最齊全", "多模態理解與結構化 JSON 輸出穩定", "另有 GPT-4o-mini 適合低成本簡單任務"]
     },
     "cons": {
       "en": ["Flagship model API cost adds up fast at scale", "No free API tier for ongoing automation"],
-      "zh": ["旗艦模型大量呼叫 API 費用上升快", "API 無長期免費額度"]
+      "zh": ["旗艦模型大量呼叫 API 時費用上升迅速", "API 無長期免費額度"]
     },
-    "bestFor": { "en": "Teams needing reliable JSON output and universal integrations", "zh": "需要極高相容性與穩定 JSON 輸出嘅商業自動化團隊" },
+    "bestFor": { "en": "Teams needing reliable JSON output and universal integrations", "zh": "需要極高相容性與穩定 JSON 輸出的商業自動化團隊" },
     "alternatives": ["gemini", "claude", "deepseek"],
     "commissionInfo": "Direct API"
   },
@@ -34,20 +34,20 @@
     "unitPriceUsd": 0.45,
     "unitScale": 1,
     "unitLabel": { "en": "per 1M blended tokens (Flash)", "zh": "每 100 萬綜合 Tokens (Flash)" },
-    "freeTier": { "en": "Generous free API tier via Google AI Studio (rate-limited).", "zh": "Google AI Studio 提供慷慨免費 API 額度（有頻率限制）。" },
+    "freeTier": { "en": "Generous free API tier via Google AI Studio (rate-limited).", "zh": "Google AI Studio 提供充裕的免費 API 額度（附頻率限制）。" },
     "summary": {
       "en": "Ultra-fast, huge context window (1M+ tokens), and unbeatable price-performance for high-volume automation.",
-      "zh": "超長上下文（100 萬+ Tokens）、速度極快、性價比極高，非常適合批量內容同 SEO 自動化。"
+      "zh": "具備百萬級超長上下文、速度極快且性價比極高，非常適合批量內容與 SEO 自動化。"
     },
     "pros": {
       "en": ["Generous free tier for MVP testing", "Massive 1M+ token context window", "Up to 90% cheaper than flagship competitors"],
-      "zh": ["免費額度足夠初期 MVP 零成本測試", "支援超長文件、影片與音訊直接輸入", "比傳統旗艦模型平高達 90%"]
+      "zh": ["免費額度足以支援初期 MVP 零成本測試", "支援超長文件、影片與音訊直接輸入", "相較傳統旗艦模型可節省高達 90% 成本"]
     },
     "cons": {
       "en": ["Free tier has rate limits for high concurrency", "Prompt style differs slightly from OpenAI"],
-      "zh": ["免費版高併發時會遇到頻率限制", "Prompt 寫法習慣與 OpenAI 略有不同"]
+      "zh": ["免費版在高併發情境下會遇到頻率限制", "提示詞撰寫習慣與 OpenAI 略有差異"]
     },
-    "bestFor": { "en": "Zero-budget MVPs, long-document processing, and high-volume SEO/content pipelines", "zh": "零成本起步 MVP、長文件處理與批量 SEO／內容自動化" },
+    "bestFor": { "en": "Zero-budget MVPs, long-document processing, and high-volume SEO/content pipelines", "zh": "零成本起步 MVP、長文件處理與大批量 SEO／內容自動化" },
     "alternatives": ["deepseek", "openai", "claude"],
     "commissionInfo": "Google Cloud Partner"
   },
@@ -60,20 +60,20 @@
     "unitPriceUsd": 6.0,
     "unitScale": 1,
     "unitLabel": { "en": "per 1M blended tokens (Sonnet)", "zh": "每 100 萬綜合 Tokens (Sonnet)" },
-    "freeTier": { "en": "Web chat free tier; API is pay-as-you-go.", "zh": "網頁版有免費額度；API 按量收費。" },
+    "freeTier": { "en": "Web chat free tier; API is pay-as-you-go.", "zh": "網頁版提供免費額度；API 採按量計費。" },
     "summary": {
       "en": "Top-tier natural writing quality, coding accuracy, and nuanced instruction following.",
-      "zh": "自然文案寫作質素同寫 Code 能力極強，輸出語氣最似真人。"
+      "zh": "自然文案寫作品質與程式開發能力極強，輸出語氣最貼近真人。"
     },
     "pros": {
       "en": ["Most natural human-like writing tone", "Exceptional coding and complex reasoning", "Strong prompt caching discounts"],
-      "zh": ["文案語氣最自然、最冇「AI 味」", "寫程式同複雜指令遵循能力極高", "支援 Prompt Caching 大幅減省重複系統提示費用"]
+      "zh": ["文案語氣最自然流暢、減少機械感", "程式開發與複雜指令遵循能力極高", "支援 Prompt Caching，大幅降低重複提示詞費用"]
     },
     "cons": {
       "en": ["Higher per-token cost than Gemini Flash or DeepSeek", "Strict rate limits on new API tiers"],
-      "zh": ["單價比 Gemini Flash 同 DeepSeek 貴", "新開 API 帳號初期速率限制較緊"]
+      "zh": ["單價高於 Gemini Flash 與 DeepSeek", "新註冊 API 帳號初期速率限制較嚴格"]
     },
-    "bestFor": { "en": "High-converting copywriting, B2B proposals, and complex coding", "zh": "高轉換銷售文案、B2B 提案與複雜程式開發" },
+    "bestFor": { "en": "High-converting copywriting, B2B proposals, and complex coding", "zh": "高轉換銷售文案、B2B 商業提案與複雜程式開發" },
     "alternatives": ["openai", "gemini", "deepseek"],
     "commissionInfo": "Direct API"
   },
@@ -86,20 +86,20 @@
     "unitPriceUsd": 0.35,
     "unitScale": 1,
     "unitLabel": { "en": "per 1M blended tokens", "zh": "每 100 萬綜合 Tokens" },
-    "freeTier": { "en": "Free web chat; ultra-low API pricing with off-peak discounts.", "zh": "網頁版免費；API 價格極低並設離峰折扣。" },
+    "freeTier": { "en": "Free web chat; ultra-low API pricing with off-peak discounts.", "zh": "網頁版免費；API 價格極低並設離峰時段折扣。" },
     "summary": {
       "en": "Disruptively low-cost open-weights reasoning and chat API with OpenAI-compatible SDK.",
-      "zh": "極致低價嘅開源權重推理與對話 API，完全兼容 OpenAI SDK。"
+      "zh": "極致低價的開源權重推理與對話 API，完全相容 OpenAI SDK。"
     },
     "pros": {
       "en": ["Lowest API cost among high-capability models", "Drop-in OpenAI API compatibility", "Strong Chinese and English reasoning"],
-      "zh": ["高能力模型入面 API 價格最低", "可直接替換 OpenAI SDK 幾乎零改動", "中英文邏輯推理能力出色"]
+      "zh": ["高能力模型之中 API 價格最具優勢", "可直接替換 OpenAI SDK，幾乎無須修改程式碼", "中英文邏輯推理能力出色"]
     },
     "cons": {
       "en": ["Occasional peak-hour latency", "Some Western enterprise clients require US/EU data residency"],
-      "zh": ["繁忙時段偶爾有延遲", "部分歐美企業客戶對數據存放地區有合規要求"]
+      "zh": ["尖峰時段偶爾會出現延遲", "部分歐美企業客戶對資料存放地區有合規要求"]
     },
-    "bestFor": { "en": "Cost-sensitive bulk classification, translation, and solo builder scripts", "zh": "預算極緊嘅批量翻譯、資料分類與個人自動化腳本" },
+    "bestFor": { "en": "Cost-sensitive bulk classification, translation, and solo builder scripts", "zh": "預算敏感的大批量翻譯、資料分類與個人自動化腳本" },
     "alternatives": ["gemini", "openai", "claude"],
     "commissionInfo": "Direct API"
   },
@@ -112,20 +112,20 @@
     "unitPriceUsd": 0.9,
     "unitScale": 1000,
     "unitLabel": { "en": "per 1,000 operations", "zh": "每 1,000 次執行 (Operations)" },
-    "freeTier": { "en": "1,000 free operations/month forever.", "zh": "永久免費每月 1,000 次執行。" },
+    "freeTier": { "en": "1,000 free operations/month forever.", "zh": "永久免費提供每月 1,000 次執行額度。" },
     "summary": {
       "en": "Visual drag-and-drop workflow automation that costs 3x–5x less than Zapier with complex branching.",
-      "zh": "視覺化拖拉自動化平台，支援複雜分支與迴圈，價錢比 Zapier 平 3 至 5 倍。"
+      "zh": "視覺化拖拉式自動化平台，支援複雜條件分支與迴圈，費用比 Zapier 節省 3 至 5 倍。"
     },
     "pros": {
       "en": ["Dramatically cheaper than Zapier at scale", "Visual flowchart editor with routers & iterators", "20% recurring affiliate commission"],
-      "zh": ["高用量下比 Zapier 平一大截", "視覺化流程圖清晰易改，支援複雜條件分支", "官方聯盟提供 20% 持續月費分潤"]
+      "zh": ["高用量下相較 Zapier 可大幅節省月費", "視覺化流程圖清晰易維護，支援複雜條件分支", "官方合作夥伴提供 20% 持續月費分潤"]
     },
     "cons": {
       "en": ["Steeper learning curve than Zapier for total beginners", "Complex loops can burn operations quickly"],
-      "zh": ["新手上手門檻略高於 Zapier", "如果迴圈寫得唔好會好快用完額度"]
+      "zh": ["對完全新手的入門門檻略高於 Zapier", "若迴圈設計不佳可能較快消耗執行次數"]
     },
-    "bestFor": { "en": "SMEs and solo founders automating CRM, social media, and AI workflows", "zh": "中小企同個人創業者自動化 CRM、社交媒體同 AI 流程" },
+    "bestFor": { "en": "SMEs and solo founders automating CRM, social media, and AI workflows", "zh": "中小企業與一人創業者自動化 CRM、社群媒體與 AI 流程" },
     "alternatives": ["n8n", "n8n-selfhosted", "zapier"],
     "commissionInfo": "20% recurring (24 months)"
   },
@@ -138,20 +138,20 @@
     "unitPriceUsd": 12.0,
     "unitScale": 1000,
     "unitLabel": { "en": "per 1,000 tasks", "zh": "每 1,000 次任務 (Tasks)" },
-    "freeTier": { "en": "100 tasks/month (2-step Zaps only).", "zh": "每月 100 次任務（僅限 2 步簡單流程）。" },
+    "freeTier": { "en": "100 tasks/month (2-step Zaps only).", "zh": "每月 100 次任務（僅限 2 步驟簡易流程）。" },
     "summary": {
       "en": "The easiest no-code automation tool with 7,000+ app integrations, but expensive as volume grows.",
-      "zh": "最易上手、支援超過 7,000 個 App 嘅無代碼工具，但用量一大收費極貴。"
+      "zh": "最易上手、支援超過 7,000 款應用的無程式碼工具，但隨著用量成長費用相當高昂。"
     },
     "pros": {
       "en": ["Largest library of 7,000+ ready-made app connectors", "Fastest setup for non-technical users", "Very reliable enterprise uptime"],
-      "zh": ["支援超過 7,000 個 App 連接器，幾乎乜都連到", "完全唔識技術都可以 10 分鐘搭好", "系統穩定度高"]
+      "zh": ["支援超過 7,000 款應用連接器，覆蓋面最廣", "非技術人員也能在 10 分鐘內完成設定", "企業級系統穩定度極高"]
     },
     "cons": {
       "en": ["Very expensive beyond 2,000–5,000 tasks/month", "Multi-step & webhooks locked behind paid plans"],
-      "zh": ["超過每月 2,000–5,000 次任務後月費極貴", "多步驟流程同 Webhook 必須付費先用得"]
+      "zh": ["每月超過 2,000–5,000 次任務後月費極為昂貴", "多步驟流程與 Webhook 須升級付費版方可使用"]
     },
-    "bestFor": { "en": "Non-technical teams with low task volume who need niche SaaS connectors", "zh": "低用量、唔想碰技術但要連接冷門 SaaS 嘅團隊" },
+    "bestFor": { "en": "Non-technical teams with low task volume who need niche SaaS connectors", "zh": "低用量、無 IT 資源但需串接冷門 SaaS 的團隊" },
     "alternatives": ["make", "n8n", "n8n-selfhosted"],
     "commissionInfo": "Partner Referral"
   },
@@ -164,20 +164,20 @@
     "unitPriceUsd": 0.4,
     "unitScale": 1000,
     "unitLabel": { "en": "per 1,000 workflow executions", "zh": "每 1,000 次完整流程執行" },
-    "freeTier": { "en": "14-day cloud trial; Community Edition is free to self-host.", "zh": "雲端版 14 日免費試用；社群版可免費自架。" },
+    "freeTier": { "en": "14-day cloud trial; Community Edition is free to self-host.", "zh": "雲端版提供 14 天免費試用；社群版可免費自行架設。" },
     "summary": {
       "en": "AI-native workflow automation charged per full workflow execution instead of per step—huge savings for AI agents.",
-      "zh": "原生支援 AI Agent 嘅自動化神器，按「整條流程」計費而唔係按步驟計費，慳錢極多。"
+      "zh": "原生支援 AI Agent 的自動化神器，按「整條流程」計費而非按步驟計費，可大幅節省成本。"
     },
     "pros": {
       "en": ["Built-in AI Agent & LangChain nodes", "Bills per workflow run, not per step", "30% recurring affiliate commission"],
-      "zh": ["內建強大 AI Agent 與記憶節點", "一條流程跑 20 步都只計 1 次執行", "官方聯盟提供 30% 持續月費分潤"]
+      "zh": ["內建強大 AI Agent 與記憶節點", "一條流程即使包含 20 個步驟也僅計 1 次執行", "官方聯盟提供 30% 持續月費分潤"]
     },
     "cons": {
       "en": ["Slightly more technical than Make/Zapier", "Fewer obscure pre-built connectors (uses HTTP Request instead)"],
-      "zh": ["比 Make 略為偏向技術人員", "部分冷門 App 要用 HTTP Request 節點自己接"]
+      "zh": ["介面較 Make 偏向技術人員", "部分冷門應用需透過 HTTP Request 節點自行串接"]
     },
-    "bestFor": { "en": "AI agencies, B2B automation builders, and multi-step AI agent pipelines", "zh": "B2B AI 自動化代工、多步驟 AI Agent 與高頻流程" },
+    "bestFor": { "en": "AI agencies, B2B automation builders, and multi-step AI agent pipelines", "zh": "B2B AI 自動化顧問、多步驟 AI Agent 與高頻工作流" },
     "alternatives": ["n8n-selfhosted", "make", "zapier"],
     "commissionInfo": "30% recurring (12 months)"
   },
@@ -189,21 +189,21 @@
     "monthlyBaseUsd": 6.0,
     "unitPriceUsd": 0.0,
     "unitScale": 1000,
-    "unitLabel": { "en": "unlimited executions on $6 VPS", "zh": "HK$47/月 VPS 無限次執行" },
-    "freeTier": { "en": "Free open-source Community Edition; pay only ~$5–$6/mo for VPS.", "zh": "軟件本身免費，只需付約 US$5–$6/月 VPS 伺服器費。" },
+    "unitLabel": { "en": "unlimited executions on $6 VPS", "zh": "約 HK$47/月 VPS 無限次執行" },
+    "freeTier": { "en": "Free open-source Community Edition; pay only ~$5–$6/mo for VPS.", "zh": "軟件本身免費，僅需支付約 US$5–$6/月 VPS 伺服器費用。" },
     "summary": {
       "en": "Run unlimited n8n AI workflows on a cheap $6/mo VPS (Hetzner/DigitalOcean) with full data privacy.",
-      "zh": "喺每月 US$6 嘅 VPS（或公司 NAS）自架 n8n，無限次執行兼數據 100% 自控。"
+      "zh": "在每月僅 US$6 的 VPS（或企業 NAS）自架 n8n，享無限次執行且資料 100% 自主掌控。"
     },
     "pros": {
       "en": ["Unlimited workflow executions for ~$6/month", "100% data privacy for sensitive B2B clients", "Saves 90%+ vs Zapier at high volume"],
-      "zh": ["約 HK$47/月即可無限次執行所有自動化流程", "數據完全留喺自己伺服器，最易說服企業客", "高用量比 Zapier 慳超過 90%"]
+      "zh": ["每月約 HK$47 即可無限次執行所有自動化流程", "資料完全留存於自有伺服器，最易取得企業客戶信任", "高用量情境下較 Zapier 節省超過 90%"]
     },
     "cons": {
       "en": ["Requires basic Docker/Linux setup and backups", "You manage updates and SSL certificates"],
-      "zh": ["需要基本 Docker／Linux 維護同備份知識", "系統更新同憑證要自己打理"]
+      "zh": ["需具備基本 Docker／Linux 維運與備份能力", "系統更新與 SSL 憑證須自行管理"]
     },
-    "bestFor": { "en": "IT-savvy builders and B2B automation consultants maximizing profit margins", "zh": "懂基本 IT 嘅創業者同 B2B 自動化顧問（利潤率最高）" },
+    "bestFor": { "en": "IT-savvy builders and B2B automation consultants maximizing profit margins", "zh": "具備基礎 IT 能力的創業者與追求高毛利的 B2B 自動化顧問" },
     "alternatives": ["n8n", "make", "cloudflare"],
     "commissionInfo": "VPS Hosting Referral"
   },
@@ -219,17 +219,17 @@
     "freeTier": { "en": "10,000 characters/month free (non-commercial).", "zh": "每月免費 10,000 字元（限非商業測試）。" },
     "summary": {
       "en": "Gold-standard AI voice generation and voice cloning for faceless YouTube Shorts, Reels, and dubbing.",
-      "zh": "業界最強 AI 配音同聲音複製工具，做 Faceless 短片同多語言配音首選。"
+      "zh": "業界領先的 AI 配音與聲音複製工具，製作不露臉短影音與多語言配音的首選。"
     },
     "pros": {
       "en": ["Most realistic human emotion and pacing", "Supports 29+ languages including natural English & Chinese", "22% recurring affiliate commission"],
-      "zh": ["語氣情感最逼真，完全唔似機械聲", "支援超過 29 種語言，英文同中文效果極佳", "官方聯盟提供 22% 持續月費分潤"]
+      "zh": ["語氣與情感最逼真自然，毫無機械感", "支援超過 29 種語言，中英文效果極為出色", "官方聯盟提供 22% 持續月費分潤"]
     },
     "cons": {
       "en": ["Credits deplete quickly if you re-generate takes often", "Commercial rights require paid Starter plan ($5+/mo)"],
-      "zh": ["反覆重生成試聽會好快扣完額度", "商業用途必須升級付費版（US$5/月起）"]
+      "zh": ["反覆重新生成試聽時會較快消耗額度", "商業授權需升級付費方案（US$5/月起）"]
     },
-    "bestFor": { "en": "Faceless YouTube/TikTok channels and automated multilingual video dubbing", "zh": "Faceless 短片頻道、廣告配音同多語言影片自動翻譯" },
+    "bestFor": { "en": "Faceless YouTube/TikTok channels and automated multilingual video dubbing", "zh": "不露臉短片頻道、廣告配音與多語言影片自動翻譯" },
     "alternatives": ["capcut", "heygen", "runway"],
     "commissionInfo": "22% recurring (12 months)"
   },
@@ -241,21 +241,21 @@
     "monthlyBaseUsd": 29.0,
     "unitPriceUsd": 1.5,
     "unitScale": 1,
-    "unitLabel": { "en": "per avatar video minute", "zh": "每分鐘 AI 數字人影片" },
-    "freeTier": { "en": "3 free short videos/month with watermark.", "zh": "每月免費試用 3 條帶浮水印短片。" },
+    "unitLabel": { "en": "per avatar video minute", "zh": "每分鐘 AI 數位人影片" },
+    "freeTier": { "en": "3 free short videos/month with watermark.", "zh": "每月免費試用 3 支附浮水印短片。" },
     "summary": {
       "en": "Leading AI avatar & lip-sync video platform for scalable spokesperson and personal IP videos without filming.",
-      "zh": "最強 AI 數字人同嘴形同步平台，唔使開機拍攝都可以批量產出個人 IP 同企業講解片。"
+      "zh": "領先的 AI 數位人與嘴形同步平台，無須架機拍攝即可批量產出個人 IP 與企業講解影片。"
     },
     "pros": {
       "en": ["Lifelike custom avatars with accurate lip-sync", "API available for fully automated video pipelines", "20% recurring affiliate commission"],
-      "zh": ["自訂數字人嘴形同表情極自然", "提供 API 可接駁全自動出片流水線", "官方聯盟提供 20% 持續月費分潤"]
+      "zh": ["自訂數位人嘴形與微表情自然逼真", "提供 API 可串接全自動出片流水線", "官方聯盟提供 20% 持續月費分潤"]
     },
     "cons": {
       "en": ["Higher monthly base price ($29+/mo)", "API credits billed separately from web Creator plan"],
-      "zh": ["起步月費較高（US$29/月起）", "API 額度同網頁版訂閱分開計算"]
+      "zh": ["起步月費較高（US$29/月起）", "API 額度與網頁版訂閱分開計費"]
     },
-    "bestFor": { "en": "Personal IP creators, B2B training videos, and multilingual marketing", "zh": "個人 IP 批量出片、企業培訓片同多語言廣告" },
+    "bestFor": { "en": "Personal IP creators, B2B training videos, and multilingual marketing", "zh": "個人 IP 批量出片、企業內訓影片與多語言行銷廣告" },
     "alternatives": ["capcut", "elevenlabs", "runway"],
     "commissionInfo": "20% recurring (12 months)"
   },
@@ -268,20 +268,20 @@
     "unitPriceUsd": 1.2,
     "unitScale": 1,
     "unitLabel": { "en": "per generated video clip", "zh": "每段生成 AI 影片片段" },
-    "freeTier": { "en": "125 one-time free credits to test.", "zh": "新帳號一次性送 125 點試用額度。" },
+    "freeTier": { "en": "125 one-time free credits to test.", "zh": "新帳號一次性贈送 125 點試用額度。" },
     "summary": {
       "en": "Cinematic AI text-to-video and image-to-video generator for B-roll, ads, and visual storytelling.",
-      "zh": "電影級 AI 文生片／圖生片工具，適合生成廣告 B-roll 同視覺特效。"
+      "zh": "電影級 AI 文生影／圖生影工具，適合製作商業廣告 B-roll 與創意視覺畫面。"
     },
     "pros": {
       "en": ["High cinematic visual quality and camera control", "Strong motion brush and inpainting tools", "Fast iteration for ad creatives"],
-      "zh": ["畫面電影感同運鏡控制極強", "支援動態筆刷同畫面修復", "快速產出高質感廣告素材"]
+      "zh": ["畫面電影感與運鏡控制表現極佳", "支援動態筆刷與局部畫面修復", "能快速迭代高質感廣告素材"]
     },
     "cons": {
       "en": ["Credits burn fast when iterating on prompts", "Unlimited plan costs $95/mo"],
-      "zh": ["反覆試 Prompt 會好快燒完點數", "無限生成方案要 US$95/月"]
+      "zh": ["反覆測試提示詞會較快消耗點數", "無限生成方案需 US$95/月"]
     },
-    "bestFor": { "en": "Commercial video creators needing custom B-roll and ad visuals", "zh": "需要客製化 B-roll 同高質感廣告畫面嘅創作者" },
+    "bestFor": { "en": "Commercial video creators needing custom B-roll and ad visuals", "zh": "需要客製化 B-roll 與高質感商業廣告畫面的創作者" },
     "alternatives": ["capcut", "midjourney", "heygen"],
     "commissionInfo": "Creator Referral"
   },
@@ -297,17 +297,17 @@
     "freeTier": { "en": "No permanent free tier (starts at $10/mo).", "zh": "無永久免費版（US$10/月起）。" },
     "summary": {
       "en": "Best-in-class aesthetic AI image generation for thumbnails, social visuals, and storyboards.",
-      "zh": "審美質感最強嘅 AI 生圖工具，做 YouTube 封面、分鏡圖同品牌視覺首選。"
+      "zh": "審美質感領先業界的 AI 生圖工具，製作 YouTube 封面、分鏡圖與品牌視覺首選。"
     },
     "pros": {
       "en": ["Unmatched artistic quality and lighting", "Web interface now replaces Discord-only workflow", "Affordable $10/mo Basic plan"],
-      "zh": ["光影質感同藝術審美全網最強", "已支援網頁版直接操作，唔使只用 Discord", "入門版只需 US$10/月"]
+      "zh": ["光影質感與藝術審美表現居於頂尖", "已支援網頁版直接操作，無須只用 Discord", "入門方案僅需 US$10/月"]
     },
     "cons": {
       "en": ["No official public API for automated pipelines", "Text rendering still lags behind specialized models"],
-      "zh": ["無官方公開 API，難以全自動接駁", "圖片入面嘅精準中文字渲染仍然較弱"]
+      "zh": ["無官方公開 API，難以全自動串接", "圖片內精準繁體中文字體渲染仍較弱"]
     },
-    "bestFor": { "en": "High-CTR thumbnails, storyboards, and brand design assets", "zh": "高點擊率封面圖、拍攝分鏡圖同品牌設計素材" },
+    "bestFor": { "en": "High-CTR thumbnails, storyboards, and brand design assets", "zh": "高點擊率封面圖、拍攝分鏡圖與品牌設計素材" },
     "alternatives": ["gemini", "runway", "capcut"],
     "commissionInfo": "Direct"
   },
@@ -319,21 +319,21 @@
     "monthlyBaseUsd": 9.99,
     "unitPriceUsd": 0.0,
     "unitScale": 1,
-    "unitLabel": { "en": "flat monthly editing + AI captions", "zh": "月費任用剪片＋AI 自動字幕" },
-    "freeTier": { "en": "Generous free version for basic editing and templates.", "zh": "免費版已足夠應付基本剪輯與範本套用。" },
+    "unitLabel": { "en": "flat monthly editing + AI captions", "zh": "固定月費任用剪輯＋AI 自動字幕" },
+    "freeTier": { "en": "Generous free version for basic editing and templates.", "zh": "免費版已足以應付基本剪輯與範本套用。" },
     "summary": {
       "en": "All-in-one short-form video editor with auto-captions, AI voiceovers, and viral templates at a flat low price.",
-      "zh": "短影音全能剪輯神器，內建粵語／中文自動字幕、AI 配音同爆款範本，月費極平。"
+      "zh": "短影音全能剪輯工具，內建精準中英文自動字幕、AI 配音與熱門範本，月費親民。"
     },
     "pros": {
       "en": ["Best value all-in-one tool for Shorts & Reels", "Accurate bilingual auto-captions including Cantonese/Chinese", "Zero per-minute rendering fees"],
-      "zh": ["做 Shorts／Reels 性價比最高嘅一站式工具", "中英粵自動字幕準確度高", "無按分鐘計費，任剪任出片"]
+      "zh": ["製作 Shorts／Reels 性價比最高的一站式工具", "中英粵自動字幕辨識準確度高", "無按分鐘計費，不限次數匯出影片"]
     },
     "cons": {
       "en": ["More features moving behind Pro paywall", "Less programmable than pure API pipelines"],
-      "zh": ["越嚟越多特效同字幕功能移入 Pro 付費版", "屬於半自動工具，唔似 API 可以完全無人值守"]
+      "zh": ["愈來愈多特效與字幕功能移入 Pro 付費方案", "屬於半自動剪輯工具，不如純 API 流程可無人值守"]
     },
-    "bestFor": { "en": "Part-time creators finishing AI-scripted Shorts/Reels in 5 minutes", "zh": "Part-time 創作者用 5 分鐘快速完成 AI 短片後期" },
+    "bestFor": { "en": "Part-time creators finishing AI-scripted Shorts/Reels in 5 minutes", "zh": "兼職創作者在 5 分鐘內快速完成 AI 短片後期製作" },
     "alternatives": ["elevenlabs", "heygen", "runway"],
     "commissionInfo": "Creator Affiliate"
   },
@@ -345,21 +345,21 @@
     "monthlyBaseUsd": 20.0,
     "unitPriceUsd": 0.0,
     "unitScale": 1,
-    "unitLabel": { "en": "flat monthly research + citations", "zh": "月費無限實時搜尋與引用" },
-    "freeTier": { "en": "Unlimited quick searches + limited daily Pro searches.", "zh": "無限次快速搜尋＋每日少量 Pro 深度搜尋。" },
+    "unitLabel": { "en": "flat monthly research + citations", "zh": "固定月費即時搜尋與來源引用" },
+    "freeTier": { "en": "Unlimited quick searches + limited daily Pro searches.", "zh": "無限次快速搜尋＋每日限量 Pro 深度搜尋。" },
     "summary": {
       "en": "AI answer engine with live web citations—ideal for rapid market research, competitor audits, and fact-checking.",
-      "zh": "附帶實時網頁來源引用嘅 AI 搜尋引擎，做市場調研、競品分析同事實查核最快。"
+      "zh": "附帶即時網頁來源引用的 AI 搜尋引擎，進行市場調研、競品分析與事實查核效率最高。"
     },
     "pros": {
       "en": ["Real-time web citations reduce hallucinations", "Great for B2B prospect research in minutes", "API available (Sonar) for automated research"],
-      "zh": ["每個結論都附帶真實來源連結，大幅減少幻覺", "幾分鐘完成 B2B 潛在客戶背景調查", "提供 Sonar API 可接駁自動化資料搜集"]
+      "zh": ["每項結論均附真實來源連結，大幅降低 AI 幻覺", "數分鐘即可完成 B2B 潛在客戶背景調查", "提供 Sonar API 可串接自動化資料蒐集"]
     },
     "cons": {
       "en": ["Less suited for long-form creative writing than Claude", "$20/mo overlaps with ChatGPT/Gemini web search"],
-      "zh": ["長文創作唔及 Claude 自然", "US$20/月與 ChatGPT/Gemini 搜尋功能有部分重疊"]
+      "zh": ["長文創作質感不及 Claude 自然", "US$20/月與 ChatGPT／Gemini 聯網功能略有重疊"]
     },
-    "bestFor": { "en": "SEO researchers, B2B sales prep, and fact-checked content briefs", "zh": "SEO 選題調研、B2B 開發前背調同資料查核" },
+    "bestFor": { "en": "SEO researchers, B2B sales prep, and fact-checked content briefs", "zh": "SEO 選題調研、B2B 開發前背調與資料查核" },
     "alternatives": ["gemini", "openai", "claude"],
     "commissionInfo": "Referral Program"
   },
@@ -371,21 +371,21 @@
     "monthlyBaseUsd": 10.0,
     "unitPriceUsd": 0.0,
     "unitScale": 1,
-    "unitLabel": { "en": "per member/month (AI add-on)", "zh": "每位成員每月 (AI 附加)" },
-    "freeTier": { "en": "Notion workspace is free for solo users; AI add-on is paid.", "zh": "個人 Notion 免費；AI 功能需另加付費。" },
+    "unitLabel": { "en": "per member/month (AI add-on)", "zh": "每位成員每月 (AI 加購)" },
+    "freeTier": { "en": "Notion workspace is free for solo users; AI add-on is paid.", "zh": "個人 Notion 空間免費；AI 功能須另行加購。" },
     "summary": {
       "en": "Centralized knowledge base, CRM, and content calendar with built-in AI Q&A—50% first-year affiliate commission.",
-      "zh": "集知識庫、輕量 CRM 同內容排程於一身，內建 AI 問答，官方聯盟分潤高達首年 50%。"
+      "zh": "集企業知識庫、輕量 CRM 與內容排程於一身，內建 AI 問答，官方聯盟分潤高達首年 50%。"
     },
     "pros": {
       "en": ["Best lightweight CRM & SOP hub for solo founders and SMEs", "Easy to connect with Make and n8n", "50% first-year recurring affiliate commission"],
-      "zh": ["最啱個人創業者同中小企做輕量 CRM 同 SOP 知識庫", "極易接駁 Make 同 n8n 自動化寫入資料", "聯盟分潤高達首年 50%"]
+      "zh": ["最適合一人創業者與中小企業建立輕量 CRM 及 SOP 知識庫", "極易串接 Make 與 n8n 自動寫入資料", "聯盟分潤高達首年 50%"]
     },
     "cons": {
       "en": ["AI add-on costs extra per seat for teams", "Can feel slow with massive databases"],
-      "zh": ["多人團隊按人頭加購 AI 費用唔平", "超大型資料庫載入速度較慢"]
+      "zh": ["多人團隊按席次加購 AI 費用不低", "超大型資料庫載入速度較慢"]
     },
-    "bestFor": { "en": "B2B client portals, SOP hubs, and content queues", "zh": "B2B 客戶交付門戶、企業 SOP 知識庫同內容排程" },
+    "bestFor": { "en": "B2B client portals, SOP hubs, and content queues", "zh": "B2B 客戶交付門戶、企業 SOP 知識庫與內容排程中心" },
     "alternatives": ["make", "n8n", "cloudflare"],
     "commissionInfo": "50% first year recurring"
   },
@@ -401,17 +401,17 @@
     "freeTier": { "en": "Unlimited static sites, unlimited bandwidth, 100k Workers requests/day free.", "zh": "靜態網站無限流量免費、每日 10 萬次 Workers 請求免費。" },
     "summary": {
       "en": "Zero-cost global CDN hosting for programmatic SEO sites and lightweight serverless APIs.",
-      "zh": "零成本全球 CDN 託管，做 Programmatic SEO 網站同免費工具站必備。"
+      "zh": "零成本全球 CDN 託管平台，架設 Programmatic SEO 網站與免費工具站必備。"
     },
     "pros": {
       "en": ["$0/month unlimited bandwidth for static sites", "Global edge network for ultra-fast SEO load times", "Auto-deploys from GitHub in seconds"],
-      "zh": ["靜態網站真正 $0/月無限流量", "全球邊緣節點令 Google SEO 載入速度滿分", "連接 GitHub 一 Push 即自動部署上線"]
+      "zh": ["靜態網站真正 $0/月享無限流量", "全球邊緣節點大幅提升 Google SEO 載入速度", "連接 GitHub 推送程式碼後數秒自動上線"]
     },
     "cons": {
       "en": ["Not meant for heavy stateful backend databases", "Workers runtime differs slightly from Node.js"],
-      "zh": ["唔適合傳統大型有狀態後端伺服器", "Workers 執行環境與標準 Node.js 略有差異"]
+      "zh": ["不適合傳統大型有狀態後端伺服器", "Workers 執行環境與標準 Node.js 略有差異"]
     },
-    "bestFor": { "en": "Zero-budget SEO sites, calculators, and solo SaaS landing pages", "zh": "零預算 SEO 網站、純前端計算機同 Micro-SaaS 官網" },
+    "bestFor": { "en": "Zero-budget SEO sites, calculators, and solo SaaS landing pages", "zh": "零預算 SEO 網站、純前端計算機與 Micro-SaaS 官網" },
     "alternatives": ["n8n-selfhosted", "make", "notion-ai"],
     "commissionInfo": "Free Infrastructure"
   }

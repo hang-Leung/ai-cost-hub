@@ -136,6 +136,155 @@
     render();
   }
 
+  function initB2BRoiCalculator() {
+    const root = document.getElementById("b2b-roi-calc");
+    if (!root) return;
+
+    const hoursInput = document.getElementById("roi-hours");
+    const peopleInput = document.getElementById("roi-people");
+    const rateInput = document.getElementById("roi-rate");
+
+    const valHours = document.getElementById("roi-val-hours");
+    const valPeople = document.getElementById("roi-val-people");
+    const valRate = document.getElementById("roi-val-rate");
+
+    const outHours = document.getElementById("roi-hours-saved");
+    const outMoney = document.getElementById("roi-money-saved");
+    const outPayback = document.getElementById("roi-payback");
+    const lang = root.getAttribute("data-lang") || "zh";
+
+    function render() {
+      const code = getCurrency();
+      const hrs = parseFloat(hoursInput.value) || 2;
+      const people = parseInt(peopleInput.value, 10) || 1;
+      const rateUsd = parseFloat(rateInput.value) || 15;
+
+      valHours.textContent = `${hrs}h`;
+      valPeople.textContent = `${people}`;
+      valRate.textContent = formatPrice(rateUsd, code);
+
+      // 22 working days/month, 80% automated
+      const monthlyHoursSaved = Math.round(hrs * people * 22 * 0.8);
+      const monthlyUsdSaved = monthlyHoursSaved * rateUsd;
+      const starterUsd = 870; // HK$6,800
+      const paybackWeeks = monthlyUsdSaved > 0 ? Math.max(1, Math.round((starterUsd / monthlyUsdSaved) * 4.3 * 10) / 10) : 0;
+
+      outHours.textContent = `${monthlyHoursSaved}h / mo`;
+      outMoney.textContent = formatPrice(monthlyUsdSaved, code);
+      outPayback.textContent =
+        lang === "zh" ? `約 ${paybackWeeks} 週回本` : `~${paybackWeeks} weeks`;
+    }
+
+    [hoursInput, peopleInput, rateInput].forEach((el) => el.addEventListener("input", render));
+    window.addEventListener("aistack:currency", render);
+    render();
+  }
+
+  function initAiChatDemo() {
+    const root = document.getElementById("b2b-chat-demo");
+    if (!root) return;
+
+    const lang = root.getAttribute("data-lang") || "zh";
+    const box = document.getElementById("chat-messages");
+    const input = document.getElementById("chat-user-input");
+    const sendBtn = document.getElementById("chat-send-btn");
+
+    const presets = {
+      clinic: {
+        zh: {
+          q: "請問你們週末有開嗎？想預約這週六下午做皮膚諮詢，收費大概多少？",
+          a: "您好！我們週六營業時間為 10:00–19:00，目前本週六 14:30 與 16:00 仍有空檔。\n\n首次專業皮膚分析與療程諮詢為免費（約 30 分鐘），現場絕無硬性推銷。請問如何稱呼您？方便留下聯絡電話，我立即為您鎖定時段嗎？",
+          meta: "[AI 回覆耗時 0.8s · 自動寫入 Notion CRM · 標籤：高意向預約 / 週六下午]"
+        },
+        en: {
+          q: "Are you open this Saturday afternoon for a consultation? How much is the first visit?",
+          a: "Hi! Yes, we're open Saturdays 10:00 AM–7:00 PM and currently have slots at 2:30 PM and 4:00 PM.\n\nYour initial 30-min consultation is complimentary with zero obligation. May I have your name and phone number so I can lock in a slot for you?",
+          meta: "[AI Reply 0.8s · Auto-logged to Notion CRM · Tag: High-Intent Booking]"
+        }
+      },
+      ecom: {
+        zh: {
+          q: "我昨晚下單了，請問寄去香港和台灣運費怎麼算？大概幾天會到？",
+          a: "感謝您的訂購！寄送香港順豐免運門檻為 HK$300（未滿運費 HK$30，約 1–2 個工作天送達）；台灣滿 NT$1,200 免運（約 3–5 個工作天送達）。\n\n請提供您的訂單編號，我可立即為您查詢最新出貨進度！",
+          meta: "[AI 回覆耗時 0.7s · 自動查詢訂單狀態 · 24/7 零人工介入]"
+        },
+        en: {
+          q: "How much is shipping and how long does delivery take for my order?",
+          a: "Thanks for your order! Standard delivery takes 2–4 business days and is free on orders over $40 (otherwise $5 flat rate).\n\nShare your order number here and I'll pull up your live tracking status right away!",
+          meta: "[AI Reply 0.7s · Order Lookup Triggered · Zero Human Workload]"
+        }
+      },
+      course: {
+        zh: {
+          q: "想了解你們的 AI 實戰課程適合完全沒有程式基礎的新手嗎？有線上回放嗎？",
+          a: "非常適合！課程專為零程式基礎的上班族與企業主設計，全程採用無程式碼（No-Code）工具實作，並提供 180 天高清線上回放與專屬課後問答群。\n\n請問您目前最想解決哪類工作流程？我可以先發送課程大綱與早鳥優惠連結給您！",
+          meta: "[AI 回覆耗時 0.9s · 自動發送課程簡章 · 標籤：潛在學員]"
+        },
+        en: {
+          q: "Is your AI automation workshop beginner-friendly if I don't know how to code?",
+          a: "100% beginner-friendly! Everything is taught step-by-step using no-code tools (Make & AI prompts), and you get 180-day replay access plus ready-to-import templates.\n\nWhat workflow are you hoping to automate first? I'll send you the syllabus right now!",
+          meta: "[AI Reply 0.9s · Syllabus Auto-Sent · Tag: Warm Course Lead]"
+        }
+      }
+    };
+
+    function appendMsg(role, text, meta) {
+      const div = document.createElement("div");
+      div.className = `chat-msg ${role === "user" ? "chat-user" : "chat-ai"}`;
+      div.textContent = text;
+      if (meta) {
+        const m = document.createElement("div");
+        m.className = "chat-meta";
+        m.textContent = meta;
+        div.appendChild(m);
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function handleQuery(text, presetKey) {
+      if (!text.trim()) return;
+      appendMsg("user", text.trim());
+      setTimeout(() => {
+        if (presetKey && presets[presetKey]) {
+          const p = presets[presetKey][lang] || presets[presetKey].zh;
+          appendMsg("ai", p.a, p.meta);
+        } else {
+          const reply =
+            lang === "zh"
+              ? `已收到您的查詢：「${text.trim()}」。\n\n在實際企業部署中，AI 助理會立即檢索貴公司的價目表、FAQ 與預約行事曆，於 1 秒內精準回覆客戶並將潛在客戶資料自動寫入 Google Sheets / Notion CRM；遇到複雜問題則自動通知真人接手。`
+              : `Got your message: "${text.trim()}".\n\nIn a live deployment, your AI agent checks your company's FAQ, pricing sheet, and calendar to reply in <1s, logs the lead to Notion/Sheets CRM, and escalates complex cases to your team automatically.`;
+          const meta =
+            lang === "zh"
+              ? "[AI 回覆耗時 0.9s · 已寫入 CRM · 支援 WhatsApp / IG / 網站同步]"
+              : "[AI Reply 0.9s · Logged to CRM · Works on WhatsApp / IG / Web]";
+          appendMsg("ai", reply, meta);
+        }
+      }, 450);
+    }
+
+    root.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-preset");
+        const q = presets[key] && (presets[key][lang] || presets[key].zh).q;
+        if (q) handleQuery(q, key);
+      });
+    });
+
+    if (sendBtn && input) {
+      sendBtn.addEventListener("click", () => {
+        handleQuery(input.value, null);
+        input.value = "";
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          handleQuery(input.value, null);
+          input.value = "";
+        }
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const select = document.getElementById("currency-select");
     const current = getCurrency();
@@ -149,5 +298,7 @@
     }
     updateStaticPrices(current);
     initCalculator();
+    initB2BRoiCalculator();
+    initAiChatDemo();
   });
 })();
