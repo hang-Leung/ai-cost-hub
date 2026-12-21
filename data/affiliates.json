@@ -8,7 +8,7 @@
   "zapier": { "url": "https://zapier.com/?utm_source=YOUR_ID", "commission": "Partner / Referral", "program": "Zapier" },
   "n8n": { "url": "https://n8n.io/?ref=YOUR_ID", "commission": "30% recurring (12 months)", "program": "n8n Affiliate" },
   "n8n-selfhosted": { "url": "https://www.hetzner.com/cloud/?ref=YOUR_ID", "commission": "VPS Hosting Referral", "program": "Hetzner / DigitalOcean" },
-  "elevenlabs": { "url": "https://elevenlabs.io/?from=YOUR_ID", "commission": "22% recurring (12 months)", "program": "ElevenLabs Partner" },
+  "elevenlabs": { "url": "https://try.elevenlabs.io/prtmjp6m49f0", "commission": "22% recurring (12 months)", "program": "ElevenLabs Partner" },
   "heygen": { "url": "https://www.heygen.com/?sid=YOUR_ID", "commission": "20% recurring (12 months)", "program": "HeyGen Affiliate" },
   "runway": { "url": "https://runwayml.com/?ref=YOUR_ID", "commission": "Affiliate / Referral", "program": "Runway" },
   "midjourney": { "url": "https://www.midjourney.com/?ref=YOUR_ID", "commission": "Direct", "program": "Midjourney" },
