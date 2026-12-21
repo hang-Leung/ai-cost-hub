@@ -84,7 +84,6 @@
         byCat[cat].sort((a, b) => a.cost - b.cost);
       });
 
-      // Baseline = expensive typical stack (OpenAI + Zapier + HeyGen)
       const pickCost = (slug) => {
         const t = tools.find((x) => x.slug === slug);
         return t ? calcToolMonthlyUsd(t, llmM, autoTasks, mediaUnits) : 0;
@@ -92,9 +91,9 @@
       const baselineMonthly =
         pickCost("openai") + pickCost("zapier") + pickCost("heygen");
 
-      // Optimized = cheapest in each category (e.g., Gemini/DeepSeek + n8n-selfhosted/Make + CapCut/ElevenLabs)
       const optLlm = byCat.llm[0] ? byCat.llm[0].cost : 0;
-      const optAuto = byCat.automation.find((x) => x.tool.slug !== "cloudflare" && x.tool.slug !== "notion-ai")?.cost || 0;
+      const optAuto =
+        byCat.automation.find((x) => x.tool.slug !== "cloudflare" && x.tool.slug !== "notion-ai")?.cost || 0;
       const optMedia = byCat.media[0] ? byCat.media[0].cost : 0;
       const optimizedMonthly = optLlm + optAuto + optMedia;
       const yearlySave = Math.max(0, (baselineMonthly - optimizedMonthly) * 12);
@@ -109,22 +108,33 @@
         ...byCat.media.slice(0, 4)
       ];
 
-      const visitText = lang === "zh" ? "前往官網 →" : "Visit →";
+      const visitText = lang === "zh" ? "前往官網" : "Visit";
       const catNames = {
         llm: lang === "zh" ? "AI 模型 API" : "LLM API",
         automation: lang === "zh" ? "自動化流程" : "Automation",
         media: lang === "zh" ? "影音生成" : "AI Media"
+      };
+      const catBadge = {
+        llm: "bg-blue-50 text-blue-700 border-blue-200",
+        automation: "bg-amber-50 text-amber-800 border-amber-200",
+        media: "bg-emerald-50 text-emerald-700 border-emerald-200"
       };
 
       tbody.innerHTML = featuredRows
         .map(({ tool, cost }) => {
           const aff = (affiliates[tool.slug] && affiliates[tool.slug].url) || "#";
           return `
-            <tr>
-              <td><a href="/${lang}/tools/${tool.slug}/"><strong>${tool.name}</strong></a></td>
-              <td><span class="muted">${catNames[tool.category] || tool.category}</span></td>
-              <td><strong>${formatPrice(cost, code)}</strong> / mo</td>
-              <td><a class="btn btn-outline" href="${aff}" target="_blank" rel="noopener noreferrer sponsored">${visitText}</a></td>
+            <tr class="border-b border-slate-100 hover:bg-slate-50/90 transition-colors">
+              <td class="py-3.5 px-4">
+                <a href="/${lang}/tools/${tool.slug}/" class="font-semibold text-slate-900 hover:text-blue-600 transition-colors">${tool.name}</a>
+              </td>
+              <td class="py-3.5 px-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${catBadge[tool.category] || "bg-slate-100 text-slate-700 border-slate-200"}">${catNames[tool.category] || tool.category}</span>
+              </td>
+              <td class="py-3.5 px-4 font-mono-num font-semibold text-slate-900">${formatPrice(cost, code)} <span class="text-xs font-sans font-normal text-slate-500">/ mo</span></td>
+              <td class="py-3.5 px-4 text-right">
+                <a class="inline-flex items-center justify-center gap-1 min-h-[38px] px-3.5 py-1.5 rounded-lg text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-600 hover:text-white border border-blue-200 transition-all duration-150 cursor-pointer" href="${aff}" target="_blank" rel="noopener noreferrer sponsored">${visitText} &rarr;</a>
+              </td>
             </tr>
           `;
         })
@@ -163,11 +173,11 @@
       valPeople.textContent = `${people}`;
       valRate.textContent = formatPrice(rateUsd, code);
 
-      // 22 working days/month, 80% automated
       const monthlyHoursSaved = Math.round(hrs * people * 22 * 0.8);
       const monthlyUsdSaved = monthlyHoursSaved * rateUsd;
-      const starterUsd = 870; // HK$6,800
-      const paybackWeeks = monthlyUsdSaved > 0 ? Math.max(1, Math.round((starterUsd / monthlyUsdSaved) * 4.3 * 10) / 10) : 0;
+      const starterUsd = 870;
+      const paybackWeeks =
+        monthlyUsdSaved > 0 ? Math.max(1, Math.round((starterUsd / monthlyUsdSaved) * 4.3 * 10) / 10) : 0;
 
       outHours.textContent = `${monthlyHoursSaved}h / mo`;
       outMoney.textContent = formatPrice(monthlyUsdSaved, code);
@@ -194,47 +204,51 @@
         zh: {
           q: "請問你們週末有開嗎？想預約這週六下午做皮膚諮詢，收費大概多少？",
           a: "您好！我們週六營業時間為 10:00–19:00，目前本週六 14:30 與 16:00 仍有空檔。\n\n首次專業皮膚分析與療程諮詢為免費（約 30 分鐘），現場絕無硬性推銷。請問如何稱呼您？方便留下聯絡電話，我立即為您鎖定時段嗎？",
-          meta: "[AI 回覆耗時 0.8s · 自動寫入 Notion CRM · 標籤：高意向預約 / 週六下午]"
+          meta: "AI 回覆耗時 0.8s · 自動寫入 Notion CRM · 標籤：高意向預約 / 週六下午"
         },
         en: {
           q: "Are you open this Saturday afternoon for a consultation? How much is the first visit?",
           a: "Hi! Yes, we're open Saturdays 10:00 AM–7:00 PM and currently have slots at 2:30 PM and 4:00 PM.\n\nYour initial 30-min consultation is complimentary with zero obligation. May I have your name and phone number so I can lock in a slot for you?",
-          meta: "[AI Reply 0.8s · Auto-logged to Notion CRM · Tag: High-Intent Booking]"
+          meta: "AI Reply 0.8s · Auto-logged to Notion CRM · Tag: High-Intent Booking"
         }
       },
       ecom: {
         zh: {
           q: "我昨晚下單了，請問寄去香港和台灣運費怎麼算？大概幾天會到？",
           a: "感謝您的訂購！寄送香港順豐免運門檻為 HK$300（未滿運費 HK$30，約 1–2 個工作天送達）；台灣滿 NT$1,200 免運（約 3–5 個工作天送達）。\n\n請提供您的訂單編號，我可立即為您查詢最新出貨進度！",
-          meta: "[AI 回覆耗時 0.7s · 自動查詢訂單狀態 · 24/7 零人工介入]"
+          meta: "AI 回覆耗時 0.7s · 自動查詢訂單狀態 · 24/7 零人工介入"
         },
         en: {
           q: "How much is shipping and how long does delivery take for my order?",
           a: "Thanks for your order! Standard delivery takes 2–4 business days and is free on orders over $40 (otherwise $5 flat rate).\n\nShare your order number here and I'll pull up your live tracking status right away!",
-          meta: "[AI Reply 0.7s · Order Lookup Triggered · Zero Human Workload]"
+          meta: "AI Reply 0.7s · Order Lookup Triggered · Zero Human Workload"
         }
       },
       course: {
         zh: {
           q: "想了解你們的 AI 實戰課程適合完全沒有程式基礎的新手嗎？有線上回放嗎？",
           a: "非常適合！課程專為零程式基礎的上班族與企業主設計，全程採用無程式碼（No-Code）工具實作，並提供 180 天高清線上回放與專屬課後問答群。\n\n請問您目前最想解決哪類工作流程？我可以先發送課程大綱與早鳥優惠連結給您！",
-          meta: "[AI 回覆耗時 0.9s · 自動發送課程簡章 · 標籤：潛在學員]"
+          meta: "AI 回覆耗時 0.9s · 自動發送課程簡章 · 標籤：潛在學員"
         },
         en: {
           q: "Is your AI automation workshop beginner-friendly if I don't know how to code?",
           a: "100% beginner-friendly! Everything is taught step-by-step using no-code tools (Make & AI prompts), and you get 180-day replay access plus ready-to-import templates.\n\nWhat workflow are you hoping to automate first? I'll send you the syllabus right now!",
-          meta: "[AI Reply 0.9s · Syllabus Auto-Sent · Tag: Warm Course Lead]"
+          meta: "AI Reply 0.9s · Syllabus Auto-Sent · Tag: Warm Course Lead"
         }
       }
     };
 
     function appendMsg(role, text, meta) {
       const div = document.createElement("div");
-      div.className = `chat-msg ${role === "user" ? "chat-user" : "chat-ai"}`;
+      div.className =
+        role === "user"
+          ? "self-end max-w-[85%] rounded-2xl rounded-br-sm bg-blue-600 text-white px-4 py-3 text-sm leading-relaxed shadow-sm whitespace-pre-line"
+          : "self-start max-w-[85%] rounded-2xl rounded-bl-sm bg-white text-slate-800 border border-slate-200 px-4 py-3 text-sm leading-relaxed shadow-sm whitespace-pre-line";
       div.textContent = text;
       if (meta) {
         const m = document.createElement("div");
-        m.className = "chat-meta";
+        m.className =
+          "mt-2 pt-2 border-t border-slate-100 text-xs font-mono-num text-emerald-700 font-medium";
         m.textContent = meta;
         div.appendChild(m);
       }
@@ -256,11 +270,11 @@
               : `Got your message: "${text.trim()}".\n\nIn a live deployment, your AI agent checks your company's FAQ, pricing sheet, and calendar to reply in <1s, logs the lead to Notion/Sheets CRM, and escalates complex cases to your team automatically.`;
           const meta =
             lang === "zh"
-              ? "[AI 回覆耗時 0.9s · 已寫入 CRM · 支援 WhatsApp / IG / 網站同步]"
-              : "[AI Reply 0.9s · Logged to CRM · Works on WhatsApp / IG / Web]";
+              ? "AI 回覆耗時 0.9s · 已寫入 CRM · 支援 WhatsApp / IG / 網站同步"
+              : "AI Reply 0.9s · Logged to CRM · Works on WhatsApp / IG / Web";
           appendMsg("ai", reply, meta);
         }
-      }, 450);
+      }, 400);
     }
 
     root.querySelectorAll("[data-preset]").forEach((btn) => {
