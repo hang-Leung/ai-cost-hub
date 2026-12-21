@@ -678,6 +678,14 @@ def build() -> int:
         </section>
 
         <section style="margin-top:28px;">
+          <div class="b2b-banner" style="margin:0 0 24px;">
+            <div>
+              <span class="badge badge-green">{'本月限時 · 僅餘 2 個種子案例名額' if is_zh else 'Limited Offer · 2 Seed-Client Slots Left'}</span>
+              <h2 style="margin:4px 0 8px;">{'種子合作夥伴 5 折體驗價：' if is_zh else 'Seed Partner 50% Off Launch Offer: '}<span data-usd="435">$435</span>{' 起' if is_zh else '+'}</h2>
+              <p class="muted" style="margin:0; max-width:660px;">{'先付 50% 訂金開工，驗收滿意再付尾數；亦可選「低門檻月費方案」（設定費 ' if is_zh else '50% deposit to start, 50% upon delivery. Or choose our low-barrier monthly plan (setup '}<span data-usd="195">$195</span>{' + 月費 ' if is_zh else ' + '}<span data-usd="155">$155</span>{'/月包維護）。只需上線好用後提供兩句真實好評！' if is_zh else '/mo managed). Just share a short testimonial after launch!'}</p>
+            </div>
+            <a class="btn btn-green" href="{wa_base}%E6%83%B3%E6%9F%A5%E8%A9%A2%E6%9C%AC%E6%9C%88%E7%A8%AE%E5%AD%90%E5%AE%A2%E6%88%B65%E6%8A%98%E5%84%AA%E6%83%A0%E5%90%8D%E9%A1%8D" target="_blank" rel="noopener noreferrer">{'WhatsApp 預留 5 折名額 →' if is_zh else 'Claim 50% Off Slot →'}</a>
+          </div>
           <h2>{'三大固定報價自動化套餐' if is_zh else '3 Fixed-Scope Automation Packages'}</h2>
           <div class="grid-3">
             <div class="card pkg-card">
