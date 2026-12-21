@@ -61,8 +61,8 @@ UI = {
         "tools": "AI 工具庫",
         "compare": "方案對比",
         "hero_badge": "100% 免費純前端計算機 · 支援 HKD / TWD / USD",
-        "hero_title": "唔好再為 AI 同自動化工具交智商稅",
-        "hero_desc": "一鍵比較 OpenAI、Gemini、Claude、Make、Zapier、n8n、ElevenLabs 同 HeyGen 真實月費，即時搵出慳高達 80% 嘅替代方案。",
+        "hero_title": "別再為 AI 與自動化工具多花冤枉錢",
+        "hero_desc": "一鍵比較 OpenAI、Gemini、Claude、Make、Zapier、n8n、ElevenLabs 與 HeyGen 真實月費，立即找出節省高達 80% 的替代方案。",
         "calc_title": "互動式 AI 與自動化成本計算機",
         "slider_llm": "每月 AI 模型用量（百萬 Tokens）",
         "slider_auto": "每月自動化執行次數（Tasks / Ops）",
@@ -75,7 +75,7 @@ UI = {
         "col_est": "預估月費",
         "col_action": "連結",
         "b2b_badge": "香港／台灣中小企 B2B 自動化代工",
-        "b2b_title": "想幫公司慳 50% 以上 AI 成本並落地自動化流程？",
+        "b2b_title": "想幫公司節省 50% 以上 AI 成本並落地自動化流程？",
         "b2b_desc": "提供固定報價 WhatsApp/IG 24 小時 AI 覆客預約、短片內容自動化 SOP 及 n8n/Make 企業流程建置。",
         "b2b_btn": "免費預約 15 分鐘評估 →",
         "featured_tools": "全部 16 個 AI 與自動化工具定價分析",
@@ -85,11 +85,11 @@ UI = {
         "free_tier": "免費額度",
         "best_for": "最適合對象",
         "visit_official": "前往官網試用 →",
-        "see_alts": "睇免費／更平替代方案",
+        "see_alts": "查看免費／更省錢替代方案",
         "verdict": "一句話結論",
         "key_diffs": "核心差異",
         "alts_title_tpl": "2026 最佳 {name} 免費與省錢替代方案",
-        "alts_desc_tpl": "詳細比較比 {name} 更平或免費嘅 AI 與自動化替代工具，附真實月費對比。",
+        "alts_desc_tpl": "詳細比較比 {name} 更划算或免費的 AI 與自動化替代工具，附真實月費對比。",
         "disclosure": "聯盟行銷聲明：本站部分連結為合作夥伴推薦連結，經連結訂閱我們可能獲得分潤，絕不會增加您的任何費用。",
     },
 }
@@ -383,7 +383,7 @@ def build() -> int:
                         },
                         {
                             "@type": "Question",
-                            "name": f"Who is {tool['name']} best for?" if lang == "en" else f"{tool['name']} 最適合邊類人用？",
+                            "name": f"Who is {tool['name']} best for?" if lang == "en" else f"{tool['name']} 最適合哪類用戶使用？",
                             "acceptedAnswer": {"@type": "Answer", "text": tool["bestFor"][lang]},
                         },
                     ],
@@ -521,7 +521,7 @@ def build() -> int:
             comp_title = (
                 f"{ta['name']} vs {tb['name']} (2026): Cost & Feature Comparison"
                 if lang == "en"
-                else f"{ta['name']} vs {tb['name']}（2026 實測對比：邊個更抵用？）"
+                else f"{ta['name']} vs {tb['name']}（2026 實測對比：哪個更划算？）"
             )
 
             comp_body = f"""
